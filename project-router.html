@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IP Router with Cache · Ada | Joachim Mantovani</title>
+  <meta name="description" content="ENSEEIHT project: software IP router in Ada with longest-prefix match and a cache with FIFO, LRU and LFU policies.">
+  <meta name="theme-color" content="#f8f7f3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Joachim Mantovani, home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      Joachim Mantovani
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#leadership">Leadership</a>
+      <a href="index.html#projects" aria-current="page">Projects</a>
+      <a href="index.html#education">Education</a>
+      <a class="btn-cv" href="assets/cv/Joachim_Mantovani_CV_EN.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap crumbs label"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#projects">Projects</a><span aria-hidden="true">/</span><span>IP Router</span></div>
+
+  <section class="d-hero">
+    <div class="wrap d-hero__grid">
+      <div data-stagger>
+        <p class="d-hero__kicker label" data-reveal>Systems programming <i></i> ENSEEIHT project · team of 3 · Jan 2026</p>
+        <h1 data-reveal>IP Router <em>with cache</em></h1>
+        <p class="d-hero__lead" data-reveal>A software router, written in Ada, that reads a routing table and a stream of packets and decides each packet's output interface by longest-prefix match.</p><p class="d-hero__lead" data-reveal>The optimised version puts a cache in front of the table, implemented either as a linked list or as a binary tree, with three interchangeable replacement policies.</p>
+      </div>
+      <figure class="fig" data-reveal style="--d:.2s">
+        <div class="fig__frame"><svg viewBox="0 0 480 340" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#121211"/></marker><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#121211" fill-opacity=".14"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/><rect x="20" y="30" width="120" height="44" fill="#f8f7f3" stroke="#121211" stroke-width="1"/><text x="80.0" y="47.0" text-anchor="middle" font-size="11" fill="#121211">packet</text><text x="80.0" y="63.0" text-anchor="middle" font-size="9" fill="#5e5c56">dest IP</text><line x1="140" y1="52" x2="178" y2="52" stroke="#121211" stroke-width="1" marker-end="url(#ah)"/><rect x="180" y="24" width="130" height="56" fill="#f8f7f3" stroke="#1f3a5f" stroke-width="1.6"/><text x="245.0" y="47.0" text-anchor="middle" font-size="11" fill="#121211">cache lookup</text><text x="245.0" y="63.0" text-anchor="middle" font-size="9" fill="#5e5c56">list or tree</text><line x1="310" y1="52" x2="348" y2="52" stroke="#121211" stroke-width="1" marker-end="url(#ah)"/><text x="318" y="44" font-size="9" fill="#5e5c56">hit</text><rect x="350" y="30" width="110" height="44" fill="#f8f7f3" stroke="#121211" stroke-width="1"/><text x="405.0" y="47.0" text-anchor="middle" font-size="11" fill="#121211">interface</text><text x="405.0" y="63.0" text-anchor="middle" font-size="9" fill="#5e5c56">eth0 · eth1 …</text><line x1="245" y1="80" x2="245" y2="128" stroke="#121211" stroke-width="1" marker-end="url(#ah)"/><text x="252" y="108" font-size="9" fill="#5e5c56">miss</text><rect x="180" y="130" width="130" height="56" fill="#f8f7f3" stroke="#121211" stroke-width="1"/><text x="245.0" y="153.0" text-anchor="middle" font-size="11" fill="#121211">routing table</text><text x="245.0" y="169.0" text-anchor="middle" font-size="9" fill="#5e5c56">longest-prefix match</text><line x1="310" y1="158" x2="405" y2="76" stroke="#121211" stroke-width="1" marker-end="url(#ah)"/><rect x="180" y="230" width="130" height="56" fill="#f8f7f3" stroke="#1f3a5f" stroke-width="1.6"/><text x="245.0" y="253.0" text-anchor="middle" font-size="11" fill="#121211">cache update</text><text x="245.0" y="269.0" text-anchor="middle" font-size="9" fill="#5e5c56">FIFO · LRU · LFU</text><line x1="245" y1="186" x2="245" y2="228" stroke="#121211" stroke-width="1" marker-end="url(#ah)"/><text x="20" y="326" font-size="9" fill="#1f3a5f">■ cache layer</text></svg></div>
+        <ul class="chips"><li>Ada</li><li>Generic packages</li><li>Bitwise masks</li><li>Unit scenarios</li></ul>
+        <figcaption><span class="label">Fig. 01 · Lookup path</span>Cache first; on a miss, the full table, then a cache update.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">01</span>
+        <h2>What we built</h2>
+      </div>
+      <dl class="specs"><div class="spec" data-reveal><dt>Routing rule</dt><dd>A route matches when (packet AND mask) = (route AND mask); among matches, the longest mask wins.</dd></div><div class="spec" data-reveal><dt>Data model</dt><dd>IP addresses as a modular type (mod 2³²), so masks are plain bitwise operations rather than string handling.</dd></div><div class="spec" data-reveal><dt>Cache</dt><dd>Two structures (linked list, binary tree) and three policies: FIFO, LRU, LFU. Each cached cell stores its usage metric, so the policy changes without touching the structure.</dd></div><div class="spec" data-reveal><dt>Command line</dt><dd>Cache size, policy and files given in any order; in-stream commands print the table, the cache and statistics, including the cache miss rate.</dd></div><div class="spec" data-reveal><dt>Testing</dt><dd>A test scenario per module, validated before integration, then end-to-end runs on packet files with known results.</dd></div></dl>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">02</span>
+        <h2>Problem worth explaining</h2>
+      </div>
+      <div class="body-col"><div class="problems"><div class="problem" data-reveal><h4>Caching the right route</h4><p>Caching the matched route as-is can be wrong: a broad route may hide a more specific one for other addresses. On a miss, the router computes the route that is safe to cache, so a cache hit always gives the same answer as the full table.</p></div></div></div>
+    </div>
+  </section>
+  <div class="wrap"><nav class="next-row" aria-label="Continue"><a href="project-qlbm.html">Quantum Lattice Boltzmann <span>→</span></a><a href="index.html#projects">Projects <span>→</span></a></nav></div>
+</main>
+<footer class="big-footer">
+  <div class="wrap">
+    <p class="big-footer__name">Joachim Mantovani<em>Applied AI &amp; quantitative engineering</em></p>
+    <nav class="label" aria-label="Footer">
+      <a href="https://github.com/Joachim3107" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#leadership">Leadership</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="assets/cv/Joachim_Mantovani_CV_EN.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

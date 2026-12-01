@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantum Lattice Boltzmann · Hackathon | Joachim Mantovani</title>
+  <meta name="description" content="72-hour hackathon, top 5: simulating a lattice Boltzmann scheme entirely on a quantum circuit with Qiskit.">
+  <meta name="theme-color" content="#f8f7f3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Joachim Mantovani, home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      Joachim Mantovani
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#leadership">Leadership</a>
+      <a href="index.html#projects" aria-current="page">Projects</a>
+      <a href="index.html#education">Education</a>
+      <a class="btn-cv" href="assets/cv/Joachim_Mantovani_CV_EN.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap crumbs label"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#projects">Projects</a><span aria-hidden="true">/</span><span>Quantum Lattice Boltzmann</span></div>
+
+  <section class="d-hero">
+    <div class="wrap d-hero__grid">
+      <div data-stagger>
+        <p class="d-hero__kicker label" data-reveal>Quantum computing <i></i> Hackathon · 72 h · Top 5 · 2026</p>
+        <h1 data-reveal>Quantum <em>Lattice Boltzmann</em></h1>
+        <p class="d-hero__lead" data-reveal>In 72 hours, our team simulated fluid diffusion and advection-diffusion with a lattice Boltzmann scheme (D1Q3) running entirely on a quantum circuit in Qiskit, and checked it against a classical solver.</p><p class="d-hero__lead" data-reveal>I worked on the shared part (understanding and modelling the problem), then took charge of the optimisation for the non-linear case. We finished in the top 5.</p>
+      </div>
+      <figure class="fig" data-reveal style="--d:.2s">
+        <div class="fig__frame"><svg viewBox="0 0 480 340" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#121211"/></marker><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#121211" fill-opacity=".14"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/><line x1="40" y1="50" x2="450" y2="50" stroke="#121211" stroke-width=".8"/><text x="14" y="53" font-size="9" fill="#5e5c56">q0</text><line x1="40" y1="80" x2="450" y2="80" stroke="#121211" stroke-width=".8"/><text x="14" y="83" font-size="9" fill="#5e5c56">q1</text><line x1="40" y1="110" x2="450" y2="110" stroke="#121211" stroke-width=".8"/><text x="14" y="113" font-size="9" fill="#5e5c56">q2</text><line x1="40" y1="140" x2="450" y2="140" stroke="#121211" stroke-width=".8"/><text x="14" y="143" font-size="9" fill="#5e5c56">q3</text><line x1="40" y1="170" x2="450" y2="170" stroke="#121211" stroke-width=".8"/><text x="14" y="173" font-size="9" fill="#5e5c56">q4</text><line x1="40" y1="200" x2="450" y2="200" stroke="#121211" stroke-width=".8"/><text x="14" y="203" font-size="9" fill="#5e5c56">q5</text><line x1="40" y1="230" x2="450" y2="230" stroke="#121211" stroke-width=".8"/><text x="14" y="233" font-size="9" fill="#5e5c56">q6</text><line x1="40" y1="260" x2="450" y2="260" stroke="#121211" stroke-width=".8"/><text x="14" y="263" font-size="9" fill="#5e5c56">q7</text><rect x="60" y="40" width="70" height="220" fill="#f8f7f3" stroke="#121211" stroke-width="1"/><text x="95.0" y="145.0" text-anchor="middle" font-size="11" fill="#121211">encode</text><text x="95.0" y="161.0" text-anchor="middle" font-size="9" fill="#5e5c56">amplitude</text><rect x="160" y="40" width="80" height="220" fill="#f8f7f3" stroke="#1f3a5f" stroke-width="1.6"/><text x="200.0" y="145.0" text-anchor="middle" font-size="11" fill="#121211">collision</text><text x="200.0" y="161.0" text-anchor="middle" font-size="9" fill="#5e5c56">block-encoding</text><rect x="270" y="40" width="70" height="220" fill="#f8f7f3" stroke="#121211" stroke-width="1"/><text x="305.0" y="145.0" text-anchor="middle" font-size="11" fill="#121211">stream</text><text x="305.0" y="161.0" text-anchor="middle" font-size="9" fill="#5e5c56">controlled shifts</text><rect x="370" y="40" width="70" height="220" fill="#f8f7f3" stroke="#121211" stroke-width="1"/><text x="405.0" y="145.0" text-anchor="middle" font-size="11" fill="#121211">measure</text><text x="405.0" y="161.0" text-anchor="middle" font-size="9" fill="#5e5c56">post-select</text><text x="240" y="300" text-anchor="middle" font-size="9" fill="#5e5c56">D1Q3 · N = 2^k periodic nodes</text><text x="20" y="326" font-size="9" fill="#1f3a5f">■ optimised step</text></svg></div>
+        <ul class="chips"><li>Python</li><li>Qiskit</li><li>MyQLM</li><li>pytest</li></ul>
+        <figcaption><span class="label">Fig. 01 · One time step</span>Amplitude encoding, collision, streaming, post-selection.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">01</span>
+        <h2>Results</h2>
+      </div>
+      <div class="body-col" data-reveal><div class="scroll">
+          <table class="dtable">
+            <thead><tr><th>k = 3, 8 nodes, 3 steps</th><th>Diffusion (FABLE)</th><th>Advection-diffusion (FABLE)</th><th>Change of variables + LCU</th></tr></thead>
+            <tbody>
+              <tr><td>Qubits</td><td class="num">14</td><td class="num">14</td><td class="num"><b>8</b></td></tr>
+              <tr><td>Collision cost</td><td class="num">22 CNOT · 3 ancillas</td><td class="num">22 CNOT · 3 ancillas</td><td class="num"><b>8 CNOT · 1 ancilla</b></td></tr>
+              <tr><td>Success probability</td><td class="num">2.2·10⁻⁴</td><td class="num">2.4·10⁻⁴</td><td class="num"><b>0.904 / 0.978</b></td></tr>
+              <tr><td>Error vs classical LBM</td><td class="num">~10⁻¹⁵</td><td class="num">~10⁻¹⁴</td><td class="num">~10⁻¹⁵</td></tr>
+            </tbody>
+          </table>
+          <p class="fig-caption"><span class="label">Table 01</span>The optimised circuit needs fewer qubits and gates, and succeeds roughly 4,000 times more often, while still matching the classical solver to machine precision.</p>
+        </div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">02</span>
+        <h2>How it works</h2>
+      </div>
+      <dl class="specs"><div class="spec" data-reveal><dt>Encoding</dt><dd>The distribution function is loaded as amplitudes of a quantum state: position on the first qubits, velocity direction on the next.</dd></div><div class="spec" data-reveal><dt>Collision</dt><dd>A non-unitary operator, embedded in a larger unitary by block-encoding. Reference version: FABLE.</dd></div><div class="spec" data-reveal><dt>Optimisation</dt><dd>A change of variables makes the collision matrix symmetric with norm 1. It then splits into a combination of the identity and a reflection: two unitaries, so a linear combination of unitaries (LCU) encodes it exactly, with a single ancilla.</dd></div><div class="spec" data-reveal><dt>Streaming</dt><dd>Controlled increments shift each population along its velocity on the periodic lattice.</dd></div><div class="spec" data-reveal><dt>Validation</dt><dd>pytest compares every quantum step with a classical NumPy implementation.</dd></div></dl>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">03</span>
+        <h2>Problem worth explaining</h2>
+      </div>
+      <div class="body-col"><div class="problems"><div class="problem" data-reveal><h4>Why success probability matters</h4><p>Block-encoding only works when the ancilla is measured in the right state. At 2·10⁻⁴ per run, three time steps need thousands of repetitions; at 0.9, almost every run counts. Reducing the norm of the encoded operator is what makes the simulation usable.</p></div></div></div>
+    </div>
+  </section>
+  <div class="wrap"><nav class="next-row" aria-label="Continue"><a href="index.html#projects">Projects <span>→</span></a><a href="project-router.html">IP Router in Ada <span>→</span></a></nav></div>
+</main>
+<footer class="big-footer">
+  <div class="wrap">
+    <p class="big-footer__name">Joachim Mantovani<em>Applied AI &amp; quantitative engineering</em></p>
+    <nav class="label" aria-label="Footer">
+      <a href="https://github.com/Joachim3107" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#leadership">Leadership</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="assets/cv/Joachim_Mantovani_CV_EN.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

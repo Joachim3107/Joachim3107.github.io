@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joachim Mantovani | Applied AI &amp; Quantitative Engineering</title>
+  <meta name="description" content="Engineering student at ENSEEIHT (Toulouse INP). Applied AI, LLM evaluation and quantitative problems. Seeking a 6-month internship from September 2027.">
+  <meta name="theme-color" content="#f8f7f3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Joachim Mantovani, home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      Joachim Mantovani
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#experience">Experience</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a class="btn-cv" href="assets/cv/Joachim_Mantovani_CV_EN.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div data-stagger>
+        <p class="hero__name" data-reveal>Joachim Mantovani</p>
+        <p class="hero__meta label" data-reveal>
+          <span>ENSEEIHT, Toulouse INP · Digital Sciences</span>
+          <span>Engineering student · since 2025</span>
+          <span>Toulouse, France</span>
+        </p>
+        <h1 data-reveal>Applied AI &amp;<br><em>Quantitative</em><br>Engineering</h1>
+        <p class="hero__intro" data-reveal>
+          I build LLM-based tools that are measured, not just demoed. During my research internship
+          at ANITI, I designed the grading pipeline of a gamified programming course, pairing static
+          analysis with a constrained LLM judge. I am drawn to problems where probability and risk
+          matter, from quantum simulation to markets. At <strong>N7 Consulting</strong>, I lead client
+          prospecting and quality.
+        </p>
+        <div class="actions" data-reveal>
+          <a class="btn btn--solid" href="#experience">Experience <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href="assets/cv/Joachim_Mantovani_CV_EN.pdf" target="_blank" rel="noopener">Download CV <small>EN</small> <span class="arr down">↓</span></a>
+        </div>
+        <div class="profiles" data-reveal>
+          <a href="https://github.com/Joachim3107" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="#" target="_blank" rel="noopener">LinkedIn ↗</a><!-- TODO: LinkedIn URL -->
+        </div>
+      </div>
+
+      <figure class="portrait" data-reveal style="--d:.25s">
+        <img src="assets/img/photo.jpg" alt="Portrait of Joachim Mantovani" width="960" height="1113">
+        <figcaption class="label"><span>Toulouse</span><span>2026</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= KEY FIGURES ================= -->
+  <section class="figures" aria-label="Key figures">
+    <div class="wrap" data-stagger>
+      <div class="figure" data-reveal>
+        <div class="figure__num">15<sup>+</sup></div>
+        <p class="figure__title">Consulting projects followed</p>
+        <p class="label">N7 Consulting · from first meeting to delivery</p>
+      </div>
+      <div class="figure" data-reveal>
+        <div class="figure__num">20<sup>+</sup></div>
+        <p class="figure__title">First client meetings led</p>
+        <p class="label">Needs assessment &amp; project scoping</p>
+      </div>
+      <div class="figure" data-reveal>
+        <div class="figure__num">Top 5</div>
+        <p class="figure__title">72-hour quantum computing hackathon</p>
+        <p class="label">Quantum lattice Boltzmann · Qiskit</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 EXPERIENCE ================= -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">01</span>
+        <h2>Professional Experience</h2>
+        <a class="section__more" href="assets/cv/Joachim_Mantovani_CV_EN.pdf" target="_blank" rel="noopener">Full CV →</a>
+      </div>
+      <ol class="rows">
+        <li class="row" data-reveal>
+          <span class="label row__idx">01</span>
+          <div>
+            <h3 class="row__title"><a href="experience-aniti.html">ANITI · IRIT</a></h3>
+            <p class="row__sub">Research Intern, Game-based Learning &amp; AI</p>
+            <p class="label">Internship · Jun–Jul 2026 · Toulouse</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">In a team of three, I built and maintained the grading pipeline and the analytics
+              dashboard of a gamified Java course: a deterministic layer (compilation in a network-isolated Docker
+              sandbox, AST analysis), then an LLM judge (Qwen2.5-Coder 14B on a GPU cluster) forced into an 8-field
+              feedback grid with a justified 0–100 confidence score.</p>
+            <p class="row__result">4 of 5 known LLM-as-judge biases mitigated</p>
+            <p class="row__result">10 progressive labs · deployed on IRIT research infrastructure</p>
+            <a class="row__link" href="experience-aniti.html">Grading pipeline &amp; analytics <span class="arr">→</span></a>
+          </div>
+        </li>
+        <li class="row" data-reveal>
+          <span class="label row__idx">02</span>
+          <div>
+            <h3 class="row__title"><a href="experience-n7-consulting.html">N7 Consulting</a></h3>
+            <p class="row__sub">Business Developer &amp; Quality Officer</p>
+            <p class="label">ENSEEIHT's Junior-Enterprise · 2025–2027</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">I prospect clients and lead first meetings (needs assessment, scoping), then follow
+              projects through delivery as the interface between clients and student consultants. As quality
+              officer, I review contracts and amendments before signature, run the quality action plan, organised
+              a mock audit ahead of the national federation's audit, and train new members.</p>
+            <p class="row__result">€70,305 in revenue: N7 Consulting's best November on record</p>
+            <p class="row__result">15+ projects followed · 20+ first meetings · 4 teams under quality review</p>
+            <a class="row__link" href="experience-n7-consulting.html">Business development &amp; quality <span class="arr">→</span></a>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 02 LEADERSHIP ================= -->
+  <section class="section" id="leadership">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">02</span>
+        <h2>Leadership &amp; Community</h2>
+      </div>
+      <ol class="rows">
+        <li class="row" data-reveal>
+          <span class="label row__idx">01</span>
+          <div>
+            <h3 class="row__title">Skiteam INPT</h3>
+            <p class="row__sub">Vice-President</p>
+            <p class="label">Student association · 2026–2027</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">I negotiate Toulouse INP's annual ski trip: comparing supplier offers and preparing
+              negotiation points. I also run partner and sponsor outreach to ENSEEIHT alumni.</p>
+            <p class="row__result">~450 participants</p>
+          </div>
+        </li>
+        <li class="row" data-reveal>
+          <span class="label row__idx">02</span>
+          <div>
+            <h3 class="row__title">Private Tutoring</h3>
+            <p class="row__sub">Mathematics &amp; Physics-Chemistry</p>
+            <p class="label">Self-employed · since 2024</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">Long-term tutoring of high-school and undergraduate students: I design my own teaching
+              materials and hold regular progress reviews with parents.</p>
+            <p class="row__result">3 students followed long-term</p>
+          </div>
+        </li>
+        <li class="row" data-reveal>
+          <span class="label row__idx">03</span>
+          <div>
+            <h3 class="row__title">Order of Malta</h3>
+            <p class="row__sub">Community Volunteering</p>
+            <p class="label">Toulouse · 2021–2025</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">Street outreach to homeless people with the Order of Malta, and volunteering with the
+              residents of the Marengo-Jolimont residence.</p>
+            <p class="row__result">4 years of commitment</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 03 PROJECTS ================= -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">03</span>
+        <h2>Projects</h2>
+        <a class="section__more" href="https://github.com/Joachim3107" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <ol class="rows">
+        <li class="row" data-reveal>
+          <span class="label row__idx">01</span>
+          <div>
+            <h3 class="row__title"><a href="project-qlbm.html">Quantum Lattice Boltzmann</a></h3>
+            <p class="row__sub">Fluid simulation on a quantum circuit</p>
+            <p class="label">Hackathon · 72 h · Top 5 · 2026</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">We simulated a lattice Boltzmann scheme (D1Q3) entirely on a quantum circuit in
+              Qiskit, validated against a classical solver. I worked on the shared modelling of the problem, then
+              took charge of the optimisation for the non-linear case.</p>
+            <p class="row__result">14 → 8 qubits · success probability 2.2·10⁻⁴ → 0.90</p>
+            <ul class="tags"><li>Python</li><li>Qiskit</li><li>Block-encoding</li><li>pytest</li></ul>
+            <a class="row__link" href="project-qlbm.html">Method &amp; results <span class="arr">→</span></a>
+            <a class="row__link" href="https://github.com/Joachim3107/qblm-hackathon" target="_blank" rel="noopener" style="margin-left:18px">Repository <span class="arr">↗</span></a>
+          </div>
+        </li>
+        <li class="row" data-reveal>
+          <span class="label row__idx">02</span>
+          <div>
+            <h3 class="row__title"><a href="project-router.html">IP Router with Cache</a></h3>
+            <p class="row__sub">Systems programming in Ada</p>
+            <p class="label">ENSEEIHT project · team of 3 · Jan 2026</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">A software router that picks each packet's output interface by longest-prefix match.
+              The optimised version adds a cache, built either as a linked list or a binary tree, with
+              interchangeable replacement policies. Every module was tested on its own before integration.</p>
+            <p class="row__result">3 cache policies (FIFO, LRU, LFU) · 2 cache structures</p>
+            <ul class="tags"><li>Ada</li><li>Generic data structures</li><li>Bitwise routing</li></ul>
+            <a class="row__link" href="project-router.html">Design &amp; testing <span class="arr">→</span></a>
+          </div>
+        </li>
+        <li class="row" data-reveal>
+          <span class="label row__idx">03</span>
+          <div>
+            <h3 class="row__title">AI Meal &amp; Grocery Planner</h3>
+            <p class="row__sub">Personal web app</p>
+            <p class="label">Personal · 2026 · installable PWA</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">An app I use for my own week: it suggests meals, then turns them into exactly the
+              grocery list I need, sorted by aisle. Meals typed or pasted from a chatbot are converted into
+              ingredients by an LLM behind serverless endpoints, so the API key never reaches the phone.</p>
+            <p class="row__result">Mobile-first PWA · OpenAI or Anthropic · deployable on Vercel</p>
+            <ul class="tags"><li>JavaScript</li><li>Python</li><li>LLM APIs</li><li>Serverless</li></ul>
+          </div>
+        </li>
+        <li class="row" data-reveal>
+          <span class="label row__idx">04</span>
+          <div>
+            <h3 class="row__title">Adaptive Revision Planner <span class="badge">In progress</span></h3>
+            <p class="row__sub">For medical students preparing their national exams</p>
+            <p class="label">Personal · 2026–2027</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">A planner that schedules revision only in free slots and adapts its intervals to
+              measured scores (FSRS-style spaced repetition). Scoping is complete; development follows a
+              test-first plan across 10 milestones.</p>
+            <p class="row__result">367-item curriculum · adaptive spacing · progress dashboard</p>
+            <ul class="tags"><li>FastAPI</li><li>TypeScript</li><li>PostgreSQL</li><li>PWA</li></ul>
+          </div>
+        </li>
+        <li class="row" data-reveal>
+          <span class="label row__idx">05</span>
+          <div>
+            <h3 class="row__title">LLM Tutor with Quantified Evaluation <span class="badge">In progress</span></h3>
+            <p class="row__sub">Applied AI</p>
+            <p class="label">Personal · 2027</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">An adaptive tutor whose explanations are scored, not just generated: extending the
+              evaluation work from my internship to measure whether feedback actually helps a learner progress.</p>
+          </div>
+        </li>
+        <li class="row" data-reveal>
+          <span class="label row__idx">06</span>
+          <div>
+            <h3 class="row__title">Market-Making Simulator <span class="badge">In progress</span></h3>
+            <p class="row__sub">Quantitative finance</p>
+            <p class="label">Personal · 2027</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">A simulator to study quoting strategies under inventory risk and adverse selection,
+              backed by a backtest. Built on the same instincts as my poker study: ranges, expected value and
+              risk management.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 04 EDUCATION ================= -->
+  <section class="section" id="education">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">04</span>
+        <h2>Education &amp; Skills</h2>
+      </div>
+      <div class="split" data-reveal>
+        <span></span>
+        <ul class="edu">
+          <li>
+            <p class="label">Since 2025</p>
+            <h3>Toulouse INP-ENSEEIHT</h3>
+            <p>Master's-level engineering degree, Digital Sciences. Machine learning (CNN, NLP, transfer learning),
+              operating systems, programming.</p>
+          </li>
+          <li>
+            <p class="label">Preparatory classes</p>
+            <h3>MPSI / MP</h3>
+            <p>Two-year intensive program in mathematics and physics for the engineering school entrance exams.</p>
+          </li>
+          <li>
+            <p class="label">Baccalauréat</p>
+            <h3>Mathematics &amp; Physics</h3>
+            <p>Highest honours.</p>
+          </li>
+        </ul>
+        <div class="skills">
+          <dl>
+            <dt class="label">AI</dt><dd>LLMs, RAG, prompt engineering, structured outputs, model evaluation, machine learning</dd>
+            <dt class="label">Maths</dt><dd>Probability, linear algebra, analysis, statistics</dd>
+            <dt class="label">Code</dt><dd>Python, C, Java, OCaml, Ada · Git, Linux, Docker</dd>
+            <dt class="label">Languages</dt><dd>French (native), English (B2+), Spanish (B1), French Sign Language (intermediate)</dd>
+            <dt class="label">Other</dt><dd>Driving licence B · First-aid certificate (PSC1)</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact__box" data-reveal>
+        <div>
+          <p class="label">Contact</p>
+          <h2>Looking for a 6-month internship<br>from <em>September 2027</em></h2>
+          <p>Applied AI or quantitative roles, in France or abroad. I'm happy to talk.</p>
+        </div>
+        <ul class="contact__list">
+          <li><a href="mailto:joachimantovani@gmail.com"><span>joachimantovani@gmail.com</span><span>→</span></a></li>
+          <li><a href="#" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a></li>
+          <li><a href="https://github.com/Joachim3107" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="big-footer">
+  <div class="wrap">
+    <p class="big-footer__name">Joachim Mantovani<em>Applied AI &amp; quantitative engineering</em></p>
+    <nav class="label" aria-label="Footer">
+      <a href="https://github.com/Joachim3107" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#contact">Contact</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#projects">Projects</a>
+      <a href="assets/cv/Joachim_Mantovani_CV_EN.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

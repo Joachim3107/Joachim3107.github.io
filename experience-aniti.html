@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANITI · AI Grading Pipeline | Joachim Mantovani</title>
+  <meta name="description" content="Research internship at ANITI/IRIT: grading pipeline and analytics for a gamified Java course, combining static analysis with a constrained LLM judge.">
+  <meta name="theme-color" content="#f8f7f3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Joachim Mantovani, home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      Joachim Mantovani
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#experience" aria-current="page">Experience</a>
+      <a href="index.html#leadership">Leadership</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#education">Education</a>
+      <a class="btn-cv" href="assets/cv/Joachim_Mantovani_CV_EN.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap crumbs label"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#experience">Professional Experience</a><span aria-hidden="true">/</span><span>ANITI · IRIT</span></div>
+
+  <section class="d-hero">
+    <div class="wrap d-hero__grid">
+      <div data-stagger>
+        <p class="d-hero__kicker label" data-reveal>AI evaluation <i></i> Research internship · ANITI / IRIT · Jun–Jul 2026</p>
+        <h1 data-reveal>ANITI · <em>AI grading</em></h1>
+        <p class="d-hero__lead" data-reveal>In a team of three, I built the evaluation side of a gamified platform for ENSEEIHT's object-oriented programming course: ten progressive labs in which students build a Snake game in Java, get hints from a RAG assistant, and receive a pre-correction that the teacher validates.</p><p class="d-hero__lead" data-reveal>I maintained two of the platform's components: the <strong>grading pipeline</strong>, which checks a submission deterministically before asking a constrained LLM judge for pedagogical feedback, and the <strong>analytics dashboard</strong>, which turns every trace into progress views and integrity flags for the teacher.</p>
+      </div>
+      <figure class="fig" data-reveal style="--d:.2s">
+        <div class="fig__frame"><svg viewBox="0 0 480 340" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#121211"/></marker><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#121211" fill-opacity=".14"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/><rect x="20" y="30" width="110" height="44" fill="#f8f7f3" stroke="#121211" stroke-width="1"/><text x="75.0" y="47.0" text-anchor="middle" font-size="11" fill="#121211">student copy</text><text x="75.0" y="63.0" text-anchor="middle" font-size="9" fill="#5e5c56">.java files</text><line x1="130" y1="52" x2="168" y2="52" stroke="#121211" stroke-width="1" marker-end="url(#ah)"/><rect x="170" y="20" width="140" height="64" fill="#f8f7f3" stroke="#1f3a5f" stroke-width="1.6"/><text x="240.0" y="47.0" text-anchor="middle" font-size="11" fill="#121211">static layer</text><text x="240.0" y="63.0" text-anchor="middle" font-size="9" fill="#5e5c56">AST · sandbox javac</text><line x1="310" y1="52" x2="348" y2="52" stroke="#121211" stroke-width="1" marker-end="url(#ah)"/><rect x="350" y="30" width="110" height="44" fill="#f8f7f3" stroke="#121211" stroke-width="1"/><text x="405.0" y="47.0" text-anchor="middle" font-size="11" fill="#121211">gate</text><text x="405.0" y="63.0" text-anchor="middle" font-size="9" fill="#5e5c56">all SUCCESS?</text><line x1="405" y1="74" x2="405" y2="128" stroke="#121211" stroke-width="1" marker-end="url(#ah)"/><rect x="330" y="130" width="140" height="64" fill="#f8f7f3" stroke="#1f3a5f" stroke-width="1.6"/><text x="400.0" y="157.0" text-anchor="middle" font-size="11" fill="#121211">LLM judge</text><text x="400.0" y="173.0" text-anchor="middle" font-size="9" fill="#5e5c56">Qwen2.5-Coder 14B</text><rect x="170" y="130" width="140" height="64" fill="#f8f7f3" stroke="#121211" stroke-width="1"/><text x="240.0" y="157.0" text-anchor="middle" font-size="11" fill="#121211">context</text><text x="240.0" y="173.0" text-anchor="middle" font-size="9" fill="#5e5c56">notions · RAG · profile</text><line x1="310" y1="162" x2="328" y2="162" stroke="#121211" stroke-width="1" marker-end="url(#ah)"/><line x1="400" y1="194" x2="400" y2="238" stroke="#121211" stroke-width="1" marker-end="url(#ah)"/><rect x="330" y="240" width="140" height="64" fill="#f8f7f3" stroke="#1f3a5f" stroke-width="1.6"/><text x="400.0" y="267.0" text-anchor="middle" font-size="11" fill="#121211">feedback grid</text><text x="400.0" y="283.0" text-anchor="middle" font-size="9" fill="#5e5c56">8 fields · confidence</text><line x1="330" y1="272" x2="292" y2="272" stroke="#121211" stroke-width="1" marker-end="url(#ah)"/><rect x="150" y="240" width="140" height="64" fill="#f8f7f3" stroke="#1f3a5f" stroke-width="1.6"/><text x="220.0" y="267.0" text-anchor="middle" font-size="11" fill="#121211">dashboards</text><text x="220.0" y="283.0" text-anchor="middle" font-size="9" fill="#5e5c56">teacher · student</text><text x="20" y="326" font-size="9" fill="#1f3a5f">■ my components</text></svg></div>
+        <ul class="chips"><li>Python · FastAPI</li><li>Docker sandbox</li><li>Qwen2.5-Coder 14B</li><li>Pydantic structured output</li></ul>
+        <figcaption><span class="label">Fig. 01 · Grading flow</span>Simplified. Highlighted blocks are the components I built and maintained.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">01</span>
+        <h2>What I built</h2>
+      </div>
+      <dl class="specs"><div class="spec" data-reveal><dt>Static layer</dt><dd>Each submission is parsed into an abstract syntax tree and compared with the teacher's reference (missing methods, wrong signatures, visibility), then compiled in a throw-away Docker container: read-only, network disabled. A file that does not compile still gets a useful structural report.</dd></div><div class="spec" data-reveal><dt>Report statuses</dt><dd>Five explicit outcomes per check: success, failure, still to do, missing files, unparsable fragment. The LLM is only called when something is not a success, which saves time and GPU.</dd></div><div class="spec" data-reveal><dt>LLM judge</dt><dd>Qwen2.5-Coder 14B served by Ollama on a GPU cluster, at temperature 0. It receives the static report as established facts, the reference, the lab's notions, course extracts retrieved by RAG and the student's progress profile.</dd></div><div class="spec" data-reveal><dt>Feedback grid</dt><dd>A Pydantic schema the model must fill: three graded criteria, up to three strengths and three improvements that each cite a concrete line or method, one next step, and a 0–100 confidence score with its justification.</dd></div><div class="spec" data-reveal><dt>Analytics dashboard</dt><dd>Per-student and per-class views (quiz, exercises, graded project, attendance) and a completion funnel: unlocked, submitted, passed.</dd></div><div class="spec" data-reveal><dt>Integrity flags</dt><dd>Process signals, never accusations: e.g. a perfect quiz on the first try, a project passed far below the class's lower time bound (Q1 − 1.5 × IQR, only with 5+ comparable students). The teacher decides; verdicts are logged to measure false positives later.</dd></div></dl>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">02</span>
+        <h2>How a submission is graded</h2>
+      </div>
+      <div class="body-col" data-reveal><div>
+      <div class="diagram">
+        <div class="diagram__toolbar" role="group" aria-label="Highlight"><button type="button" data-show="mine" aria-pressed="false">My components</button><button type="button" data-show="static" aria-pressed="false">Deterministic</button><button type="button" data-show="llm" aria-pressed="false">LLM</button><button type="button" data-show="data" aria-pressed="false">Data & analytics</button></div>
+        <div class="flow"><div class="flow__lane"><span class="label">Student</span><div class="flow__steps"><div class="node" data-g="data"><b>Submit .java files</b><small>React front</small></div><div class="node" data-g=""><b>Proxy + SSH tunnel</b><small>Node.js · VM</small></div></div></div><div class="flow__down" aria-hidden="true">↓</div><div class="flow__lane"><span class="label">Static</span><div class="flow__steps"><div class="node mine" data-g="static"><b>AST extraction</b><small>javalang</small></div><div class="node mine" data-g="static"><b>Diff vs reference</b><small>structure</small></div><div class="node mine" data-g="static"><b>Sandbox compile</b><small>Docker · no network</small></div></div></div><div class="flow__down" aria-hidden="true">↓</div><div class="flow__lane"><span class="label">Gate</span><div class="flow__steps"><div class="node mine" data-g="static llm"><b>All checks pass?</b><small>yes → no LLM call</small></div></div></div><div class="flow__down" aria-hidden="true">↓</div><div class="flow__lane"><span class="label">LLM judge</span><div class="flow__steps"><div class="node mine" data-g="llm"><b>Context</b><small>notions · RAG · profile</small></div><div class="node" data-g="llm"><b>Qwen2.5-Coder 14B</b><small>GPU cluster · T = 0</small></div><div class="node mine" data-g="llm"><b>Feedback grid</b><small>8 fields · confidence</small></div></div></div><div class="flow__down" aria-hidden="true">↓</div><div class="flow__lane"><span class="label">Analytics</span><div class="flow__steps"><div class="node mine" data-g="data"><b>Correction log</b><small>one line per run</small></div><div class="node mine" data-g="data"><b>Dashboards</b><small>teacher · student</small></div><div class="node mine" data-g="data"><b>Integrity flags</b><small>teacher decides</small></div></div></div></div>
+        <div class="legend label"><span><i class="mine"></i>My components</span><span><i></i>Team or existing components</span></div>
+      </div>
+      <p class="fig-caption"><span class="label">Fig. 02</span>Grading pipeline from submission to feedback. Use the buttons to isolate a layer. The front end and the RAG assistant were built by my two teammates; the GPU cluster and VM are IRIT infrastructure.</p>
+    </div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">03</span>
+        <h2>Three problems worth explaining</h2>
+      </div>
+      <div class="body-col"><div class="problems"><div class="problem" data-reveal><h4>An LLM judge has known biases</h4><p>LLM-as-a-judge tends to hallucinate, drift in format, favour longer answers, change its mind between runs and stray outside the syllabus. I countered four of them: the static report is injected as ground truth, the output schema is enforced, the prompt classifies instead of praising length, and temperature is fixed at 0, with grading anchored on the reference and the lab's notions. Position bias (order swapping with arbitration) is designed but not implemented yet.</p></div><div class="problem" data-reveal><h4>“Good job” is not feedback</h4><p>A single free-text field pushed the model towards generic comments. Splitting it into strengths, improvements and one next step, each required to quote the student's code, made every remark verifiable by the teacher.</p></div><div class="problem" data-reveal><h4>Confidence must be explained</h4><p>Asking for a bare score gives a number out of nowhere. The grid forces the model to write how it reached its confidence before giving it; a reduced experimental grid isolates that score so it can be calibrated against known answers.</p></div></div><p class="status-note" data-reveal><span class="label">Next step</span><span>Behavioural JUnit tests per lab in the same sandbox, and a calibrated confidence score.</span></p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">04</span>
+        <h2>Context</h2>
+      </div>
+      <div class="body-col" data-reveal><div class="prose"><p>Research internship at ANITI, Toulouse's AI institute, hosted at IRIT, supervised by Ms Ouederni. Team of three engineering students, each owning components: RAG assistant, front end, and evaluation &amp; analytics (me).</p><p>The platform runs on IRIT's own infrastructure (a VM and the OcciData GPU cluster) so that student data and course material never leave the institution.</p></div></div>
+    </div>
+  </section>
+  <div class="wrap"><nav class="next-row" aria-label="Continue"><a href="index.html#experience">Professional Experience <span>→</span></a><a href="experience-n7-consulting.html">N7 Consulting <span>→</span></a></nav></div>
+</main>
+<footer class="big-footer">
+  <div class="wrap">
+    <p class="big-footer__name">Joachim Mantovani<em>Applied AI &amp; quantitative engineering</em></p>
+    <nav class="label" aria-label="Footer">
+      <a href="https://github.com/Joachim3107" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#leadership">Leadership</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="assets/cv/Joachim_Mantovani_CV_EN.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
