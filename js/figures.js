@@ -98,9 +98,47 @@
   Pen.D = 0.62;
 
   /* ---------- renderer ---------- */
-  function setup(fig) {
+  // Rasterise an image (data-src) or a text (data-text) into a mask for "extrude".
+  function makeMask(fig) {
+    return new Promise((resolve) => {
+      const W = fig.dataset.src ? 190 : 220, H = fig.dataset.src ? 164 : 140, c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const g = c.getContext("2d", { willReadFrequently: true });
+      const done = () => {
+        const d = g.getImageData(0, 0, W, H).data, cells = [];
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+          const i = (y * W + x) * 4, a = d[i + 3];
+          if (a > 110) { const lum = (0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]) / 255; cells.push([x, y, lum]); }
+        }
+        resolve({ W, H, cells });
+      };
+      if (fig.dataset.src) {
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(W / img.width, H / img.height) * 0.94;
+          const w = img.width * k, h = img.height * k;
+          g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); done();
+        };
+        img.onerror = () => resolve(null);
+        img.src = fig.dataset.src;
+      } else {
+        const lines = (fig.dataset.text || "").split("|");
+        g.fillStyle = "#000"; g.textAlign = "center"; g.textBaseline = "middle";
+        const fs = lines.length > 1 ? 52 : 70;
+        lines.forEach((t, i) => {
+          g.font = `${i ? 400 : 600} ${i ? fs * 0.62 : fs}px Georgia, serif`;
+          g.fillText(t, W / 2, H / 2 + (i - (lines.length - 1) / 2) * fs * 0.95);
+        });
+        done();
+      }
+    });
+  }
+
+  async function setup(fig) {
     const build = MODELS[fig.dataset.model];
     if (!build) return;
+    const args = fig.dataset.model === "extrude" ? await makeMask(fig) : null;
+    if (fig.dataset.model === "extrude" && !args) return;
     const canvas = fig.querySelector(".gfx__canvas");
     const plate = fig.querySelector(".gfx__plate");
     const label = fig.querySelector(".gfx__label");
@@ -108,7 +146,7 @@
     const buttons = [...fig.querySelectorAll(".gfx__parts button")];
     const ctx = canvas.getContext("2d");
     const P = new Pen();
-    const cfg = build(P) || {};
+    const cfg = build(P, args) || {};
     const pts = P.p, N = pts.length / 9;
 
     // centre and size
@@ -396,6 +434,86 @@
     P.none();
     P.plate(0, -0.02, 0.4, 7, 3.8, 0.24);
     return { yaw: -0.58, pitch: 0.55, fill: 0.62, spacing: 0.032, dot: 1.45 };
+  });
+
+  // TOB long project: a tile map with walls, the hero, a code terminal, a dialogue bubble
+  register("game", (P) => {
+    const s = 0.1;
+    P.part("map");
+    P.box(0, -0.05, 0, 6.4, 0.1, 4.4, s);
+    [[-3.0, 0, 0.2, 4.4], [3.0, 0, 0.2, 4.4], [0, -2.0, 6.4, 0.2]].forEach(([x, z, w, d]) => P.box(x, 0.35, z, w, 0.7, d, s));
+    P.box(-1.2, 0.35, 0.6, 0.2, 0.7, 2.4, s);
+    P.box(0.9, 0.35, -0.4, 2.2, 0.7, 0.2, s);
+    [[-2.2, -1.2], [2.2, 1.4], [1.9, -1.3]].forEach(([x, z]) => { P.cyl(x, 0.3, z, 0.1, 0.6, 0.06, false); P.sphere(x, 0.85, z, 0.38, 0.09); });
+    P.anchor("map", [-2.2, 1.4, -1.2]);
+    P.part("hero");
+    P.box(-0.3, 0.32, 1.2, 0.34, 0.5, 0.26, 0.06);
+    P.box(-0.3, 0.75, 1.2, 0.3, 0.3, 0.3, 0.06);
+    P.anchor("hero", [-0.3, 1.15, 1.2]);
+    P.part("challenge");
+    P.box(1.6, 0.3, 0.9, 0.7, 0.6, 0.5, s);
+    P.with(mul(move(1.6, 0.62, 0.75), rotX(-0.5)), (Q) => {
+      Q.box(0, 0.35, 0, 0.9, 0.7, 0.06, 0.06);
+      for (let i = 0; i < 4; i++) Q.rod([-0.33, 0.55 - i * 0.13, 0.05], [-0.33 + 0.2 + (i % 3) * 0.15, 0.55 - i * 0.13, 0.05], 0.04);
+    });
+    P.anchor("challenge", [1.6, 1.55, 0.8]);
+    P.part("narration");
+    P.box(-0.3, 1.9, 1.2, 1.6, 0.6, 0.06, 0.06);
+    P.with(move(-0.3, 1.9, 1.24), (Q) => { [0.55, 0.9, 0.4].forEach((w, i) => Q.rod([-0.6, 0.15 - i * 0.15, 0], [-0.6 + w, 0.15 - i * 0.15, 0], 0.04)); });
+    P.rod([-0.45, 1.6, 1.2], [-0.35, 1.25, 1.2], 0.04);
+    P.anchor("narration", [-0.3, 2.35, 1.2]);
+    P.none();
+    return { yaw: -0.6, pitch: 0.6, fill: 0.56, spacing: 0.03, dot: 1.4 };
+  });
+
+  // Grocery planner: phone with the list, basket, and the AI spark
+  register("grocery", (P) => {
+    const s = 0.09;
+    P.part("list");
+    P.with(mul(move(-0.9, 0.12, 0), rotY(0.15)), (Q) => {
+      Q.box(0, 0, 0, 2.1, 0.14, 4.0, s);
+      for (let i = 0; i < 7; i++) {
+        const z = -1.5 + i * 0.45;
+        Q.box(-0.72, 0.09, z, 0.18, 0.04, 0.18, 0.05, { lines: i < 3 });
+        Q.rod([-0.45, 0.1, z], [-0.45 + 0.6 + ((i * 7) % 4) * 0.2, 0.1, z], 0.04);
+      }
+    });
+    P.anchor("list", [-0.9, 0.6, -1.7]);
+    P.part("basket");
+    P.box(1.7, 0.45, 0.6, 1.7, 0.9, 1.2, s, { skip: ["+y"] });
+    for (let i = 0; i <= 16; i++) { const a = Math.PI * (i / 16); P.pt(1.7 + 0.7 * Math.cos(a), 0.9 + 0.75 * Math.sin(a), 0.6, 0, 0, 0, 1, 0.9); }
+    P.sphere(1.35, 0.95, 0.45, 0.28, 0.07); P.cyl(2.0, 1.0, 0.7, 0.16, 0.6, 0.06);
+    P.anchor("basket", [1.7, 1.85, 0.6]);
+    P.part("ai");
+    [[0.6, 1.6, -1.1, 0.16], [1.05, 2.05, -1.4, 0.1], [0.3, 2.2, -0.7, 0.08]].forEach(([x, y, z, r]) => {
+      P.sphere(x, y, z, r, 0.05);
+      P.rod([x - r * 2.4, y, z], [x + r * 2.4, y, z], 0.03); P.rod([x, y - r * 2.4, z], [x, y + r * 2.4, z], 0.03);
+    });
+    P.anchor("ai", [0.6, 2.4, -1.1]);
+    P.none();
+    P.plate(0.2, -0.01, 0, 6, 4.8, 0.24);
+    return { yaw: -0.55, pitch: 0.62, fill: 0.56, spacing: 0.03, dot: 1.4 };
+  });
+
+  // Extruded logo or wordmark from a 2D mask; darker pixels give larger dots.
+  register("extrude", (P, m) => {
+    const u = 6 / m.W, depth = 0.5, has = new Set(m.cells.map(([x, y]) => x + "," + y));
+    const step = 1;
+    m.cells.forEach(([x, y, lum]) => {
+      const X = (x - m.W / 2) * u, Y = (m.H / 2 - y) * u;
+      const size = 0.7 + (1 - lum) * 0.9;
+      if (x % step === 0 && y % step === 0) {
+        P.pt(X, Y, depth / 2, 0, 0, 1, 0, size);
+        P.pt(X, Y, -depth / 2, 0, 0, -1, 0, size);
+      }
+      // side walls where a neighbour is empty
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => {
+        if (has.has(x + dx + "," + (y + dy))) return;
+        if ((x + y) % 2) return;
+        for (let k = 1; k < 4; k++) P.pt(X + dx * u * 0.5, Y - dy * u * 0.5, -depth / 2 + (k / 4) * depth, dx, -dy, 0, 0, 0.8);
+      });
+    });
+    return { yaw: -0.3, pitch: 0.12, fill: 0.6, spacing: 0.022, dot: 1.25, light: [-0.7, 0.5, 0.25] };
   });
 
   document.querySelectorAll(".gfx").forEach(setup);

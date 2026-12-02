@@ -151,7 +151,7 @@ h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -.0
 }
 .portrait::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
 .portrait::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
-.portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.02); }
+.portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
 .portrait figcaption { display: flex; justify-content: space-between; padding-top: 12px; }
 
 /* ---------- key figures ---------- */
@@ -572,3 +572,12 @@ h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -.0
 .gfx__note { min-height: 1.5em; margin: 10px 0 0; font-size: 14.5px; color: var(--ink-2); max-width: 46rem; }
 .gfx figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .gfx figcaption .label { color: var(--ink-2); margin-right: 8px; }
+
+/* PDCA */
+.pdca-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: center; }
+.pdca { margin: 0; }
+.pdca svg { width: 100%; height: auto; display: block; }
+.pdca figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.pdca figcaption .label { color: var(--ink-2); margin-right: 8px; }
+@media (prefers-reduced-motion: reduce) { .pdca-dot { display: none; } }
+@media (max-width: 860px) { .pdca-wrap { grid-template-columns: 1fr; } .pdca { max-width: 260px; } }

@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quantum Lattice Boltzmann · Hackathon | Joachim Mantovani</title>
-  <meta name="description" content="72-hour hackathon, top 5: simulating a lattice Boltzmann scheme entirely on a quantum circuit with Qiskit.">
+  <meta name="description" content="72-hour hackathon, top 5: simulating fluids with the lattice Boltzmann method on quantum circuits, from 1D diffusion to 2D and a non-linear Navier–Stokes case.">
   <meta name="theme-color" content="#f8f7f3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -36,16 +39,15 @@
   <section class="d-hero">
     <div class="wrap d-hero__grid">
       <div data-stagger>
-        <p class="d-hero__kicker label" data-reveal>Quantum computing <i></i> Hackathon · 72 h · Top 5 · 2026</p>
-        <h1 data-reveal>Quantum <em>Lattice Boltzmann</em></h1>
-        <p class="d-hero__lead" data-reveal>In 72 hours, our team simulated fluid diffusion and advection-diffusion with a lattice Boltzmann scheme (D1Q3) running entirely on a quantum circuit in Qiskit, and checked it against a classical solver.</p><p class="d-hero__lead" data-reveal>I worked on the shared part (understanding and modelling the problem), then took charge of the optimisation for the non-linear case. We finished in the top 5.</p>
+        <p class="d-hero__kicker label" data-reveal>Quantum computing <i></i> Hackathon · 72 h · Top 5 · team of 3 · 2026</p>
+        <h1 data-reveal>Fluids on a <em>quantum computer</em></h1>
+        <p class="d-hero__lead" data-reveal>Simulating air or water means updating billions of grid cells, thousands of times. A quantum computer stores 2ⁿ numbers in n qubits: 30 qubits are enough for a billion cells. The catch is to make the simulation fit the rules of a quantum circuit.</p><p class="d-hero__lead" data-reveal>In 72 hours, our team of three ran the lattice Boltzmann method entirely on quantum circuits: 1D diffusion and advection, a 2D extension, two optimisations, and a non-linear Navier–Stokes case. I worked on the shared modelling, then took charge of the <strong>non-linear case</strong>. We finished in the top 5.</p>
       </div>
       <figure class="gfx" data-model="qlbm" data-reveal style="--d:.2s">
         <div class="gfx__plate"><canvas class="gfx__canvas" aria-hidden="true"></canvas>
           <span class="gfx__axis">Fig. 01 · Circuit</span><span class="gfx__scale">5 qubits shown</span><span class="gfx__label"></span></div>
-        <div class="gfx__parts" role="group" aria-label="Parts"><button type="button" class="" data-part="encode" data-note="The distribution function loaded as amplitudes." aria-pressed="false">Encoding</button><button type="button" class="mine" data-part="collision" data-note="My part: exact block-encoding with one ancilla." aria-pressed="false">Collision · LCU</button><button type="button" class="" data-part="stream" data-note="Controlled shifts along each velocity." aria-pressed="false">Streaming</button><button type="button" class="" data-part="measure" data-note="Success probability 0.90 instead of 2·10⁻⁴." aria-pressed="false">Post-selection</button></div>
-        <p class="gfx__note">Hover the figure or pick a step.</p>
-        <figcaption><span class="label">Fig. 01 · The circuit</span>Hover the figure or pick a step.</figcaption>
+        <div class="gfx__parts" role="group" aria-label="Parts"><button type="button" class="" data-part="encode" data-note="The fluid is loaded into the amplitudes of the qubits." aria-pressed="false">Encoding</button><button type="button" class="" data-part="collision" data-note="Particles relax towards equilibrium: the costly, non-reversible step." aria-pressed="false">Collision</button><button type="button" class="" data-part="stream" data-note="Each population hops one cell: a simple, exact shift." aria-pressed="false">Streaming</button><button type="button" class="" data-part="measure" data-note="Keep only the runs where the helper qubit reads 0." aria-pressed="false">Post-selection</button></div><p class="gfx__note">Hover the figure or pick a step.</p>
+        <figcaption><span class="label">Fig. 01 · The circuit</span>One time step, as hardware. Hover the figure or pick a step.</figcaption>
       </figure>
     </div>
   </section>
@@ -54,57 +56,66 @@
     <div class="wrap">
       <div class="section__head" data-reveal>
         <span class="label">01</span>
-        <h2>One time step</h2>
+        <h2>The idea in four steps</h2>
       </div>
-      <div class="body-col" data-reveal><div><figure class="dg" id="fig-qlbm-hero" data-title="One time step on the quantum circuit">
-        <script type="application/json">{"w": 680, "h": 250, "fs": 1.2, "minw": 520, "nodes": [{"id": "init", "x": 20, "y": 30, "t": "Initial state", "s": "\u03c1, j on 8 nodes", "g": "check", "mine": false, "note": "density and flux on a periodic D1Q3 lattice.", "w": 190, "h": 60}, {"id": "encode", "x": 245, "y": 30, "t": "Amplitude encoding", "s": "position \u2297 direction", "g": "quantum", "mine": false, "note": "the distribution function becomes a quantum state.", "w": 190, "h": 60}, {"id": "collision", "x": 470, "y": 30, "t": "Collision", "s": "LCU \u00b7 1 ancilla", "g": "quantum", "mine": true, "note": "exact block-encoding after a change of variables: 8 CNOT instead of 22.", "w": 190, "h": 60}, {"id": "stream", "x": 470, "y": 170, "t": "Streaming", "s": "controlled shifts", "g": "quantum", "mine": false, "note": "each population moves along its velocity.", "w": 190, "h": 60}, {"id": "measure", "x": 245, "y": 170, "t": "Post-selection", "s": "ancilla = 0", "g": "quantum", "mine": false, "note": "succeeds with probability 0.90 instead of 2\u00b710\u207b\u2074.", "w": 190, "h": 60}, {"id": "compare", "x": 20, "y": 170, "t": "Classical check", "s": "error ~10\u207b\u00b9\u2075", "g": "check", "mine": false, "note": "pytest against a NumPy lattice Boltzmann solver.", "w": 190, "h": 60}], "edges": [{"f": "init", "t": "encode", "k": "flow"}, {"f": "encode", "t": "collision", "k": "ai"}, {"f": "collision", "t": "stream", "k": "ai"}, {"f": "stream", "t": "measure", "k": "ai"}, {"f": "measure", "t": "compare", "k": "flow"}, {"f": "measure", "t": "encode", "k": "opt", "l": "\u00d7 3 steps"}]}</script>
-        <div class="dg__plate"><div class="dg__scroll"></div></div>
-        <div class="dg__bar"><div class="dg__filters"><button type="button" data-show="quantum" aria-pressed="false" data-note="Encode, collide, stream, post-select.">Quantum circuit</button><button type="button" data-show="mine" aria-pressed="false" data-note="The collision step I worked on.">My optimisation</button><button type="button" data-show="check" aria-pressed="false" data-note="Every step checked against a classical solver.">Validation</button><button type="button" class="dg__replay" data-replay>▶ Run a step</button></div>
-          <ul class="dg__legend"><li><i class="mine"></i>Built by me</li><li><i class="ai"></i>Circuit step</li><li><i class="opt"></i>Next time step</li></ul></div>
-        <p class="dg__note"></p>
-        <figcaption><span class="label">Fig. 01 · One time step</span>Hover a block to see its role.</figcaption>
-      </figure></div></div>
+      <dl class="specs"><div class="spec" data-reveal><dt>1 · Particles on a grid</dt><dd>Instead of solving fluid equations directly, the lattice Boltzmann method moves packets of particles on a grid. Each step has two parts: a local <strong>collision</strong>, then a <strong>streaming</strong> where every packet hops to the next cell.</dd></div><div class="spec" data-reveal><dt>2 · One setting chooses the equation</dt><dd>Truncating the equilibrium at order 0, 1 or 2 gives diffusion, advection-diffusion or Navier–Stokes, with the same algorithm.</dd></div><div class="spec" data-reveal><dt>3 · Quantum rules</dt><dd>A quantum circuit can only apply reversible, linear operations. Streaming is a permutation, so it is free. Collision forgets information, so it must be embedded in a bigger reversible operation, with helper qubits (ancillas) that are measured and post-selected.</dd></div><div class="spec" data-reveal><dt>4 · The wall</dt><dd>At order 2, the collision depends on the square of the fluid state: it is non-linear, and no circuit can apply it directly. That is where my part came in.</dd></div></dl>
     </div>
   </section>
   <section class="section">
     <div class="wrap">
       <div class="section__head" data-reveal>
         <span class="label">02</span>
-        <h2>Results</h2>
+        <h2>One setting, three equations</h2>
       </div>
-      <div class="body-col" data-reveal><div class="scroll">
-          <table class="dtable">
-            <thead><tr><th>k = 3, 8 nodes, 3 steps</th><th>Diffusion (FABLE)</th><th>Advection-diffusion (FABLE)</th><th>Change of variables + LCU</th></tr></thead>
-            <tbody>
-              <tr><td>Qubits</td><td class="num">14</td><td class="num">14</td><td class="num"><b>8</b></td></tr>
-              <tr><td>Collision cost</td><td class="num">22 CNOT · 3 ancillas</td><td class="num">22 CNOT · 3 ancillas</td><td class="num"><b>8 CNOT · 1 ancilla</b></td></tr>
-              <tr><td>Success probability</td><td class="num">2.2·10⁻⁴</td><td class="num">2.4·10⁻⁴</td><td class="num"><b>0.904 / 0.978</b></td></tr>
-              <tr><td>Error vs classical LBM</td><td class="num">~10⁻¹⁵</td><td class="num">~10⁻¹⁴</td><td class="num">~10⁻¹⁵</td></tr>
-            </tbody>
-          </table>
-          <p class="fig-caption"><span class="label">Table 01</span>The optimised circuit needs fewer qubits and gates, and succeeds roughly 4,000 times more often, while still matching the classical solver to machine precision.</p>
-        </div></div>
+      <div class="body-col" data-reveal><div class="scroll"><table class="dtable"><thead><tr><th>Equilibrium order</th><th>Equation solved</th><th>Collision</th><th>On a quantum circuit</th></tr></thead><tbody><tr><td class="">0</td><td class="num">Diffusion (heat)</td><td class="num">linear</td><td class="num">feasible</td></tr><tr><td class="">1</td><td class="num">Advection-diffusion</td><td class="num">linear (u imposed)</td><td class="num">feasible</td></tr><tr><td class="">2</td><td class="num">Burgers / Navier–Stokes</td><td class="num">non-linear (u²)</td><td class="num">the wall</td></tr></tbody></table>
+      <p class="fig-caption"><span class="label">Table 01</span>The same truncation decides which equation is solved and whether a quantum circuit can run it.</p></div></div>
     </div>
   </section>
   <section class="section">
     <div class="wrap">
       <div class="section__head" data-reveal>
         <span class="label">03</span>
-        <h2>How it works</h2>
+        <h2>What we built</h2>
       </div>
-      <dl class="specs"><div class="spec" data-reveal><dt>Encoding</dt><dd>The distribution function is loaded as amplitudes of a quantum state: position on the first qubits, velocity direction on the next.</dd></div><div class="spec" data-reveal><dt>Collision</dt><dd>A non-unitary operator, embedded in a larger unitary by block-encoding. Reference version: FABLE.</dd></div><div class="spec" data-reveal><dt>Optimisation</dt><dd>A change of variables makes the collision matrix symmetric with norm 1. It then splits into a combination of the identity and a reflection: two unitaries, so a linear combination of unitaries (LCU) encodes it exactly, with a single ancilla.</dd></div><div class="spec" data-reveal><dt>Streaming</dt><dd>Controlled increments shift each population along its velocity on the periodic lattice.</dd></div><div class="spec" data-reveal><dt>Validation</dt><dd>pytest compares every quantum step with a classical NumPy implementation.</dd></div></dl>
+      <dl class="specs"><div class="spec" data-reveal><dt>Diffusion, 1D (D1Q3)</dt><dd>First complete circuit: amplitude encoding, collision by block-encoding (FABLE), streaming by controlled increments. Matches the classical solver to 10⁻¹⁵.</dd></div><div class="spec" data-reveal><dt>Advection-diffusion</dt><dd>Order-1 equilibrium. Writing ρu as the flux j keeps it linear, so the circuit is the same: only the collision angles change.</dd></div><div class="spec" data-reveal><dt>2D (D2Q9)</dt><dd>D2Q9 is D1Q3 ⊗ D1Q3: streaming becomes two copies of the 1D circuit, in x and y. Exact, but the success probability collapses to 5·10⁻⁸ after 3 steps.</dd></div><div class="spec" data-reveal><dt>Optimisation 1 · LCU</dt><dd>A change of variables (g = f/√w) makes the collision a combination of the identity and a reflection: one ancilla, 8 CNOT instead of 22, and success after 3 steps from 2·10⁻⁴ to 0.90.</dd></div><div class="spec" data-reveal><dt>Optimisation 2 · QFT</dt><dd>A cyclic shift is a phase in Fourier space: one QFT at the start, one at the end, and only phases in between. CNOT count 948 → 146, and it scales linearly with grid size.</dd></div><div class="spec" data-reveal><dt>Non-linear Navier–Stokes (my part)</dt><dd>Full order-2 equilibrium: 1D isothermal Navier–Stokes, made solvable on a linear circuit through the chain below.</dd></div></dl>
     </div>
   </section>
   <section class="section">
     <div class="wrap">
       <div class="section__head" data-reveal>
         <span class="label">04</span>
-        <h2>Problem worth explaining</h2>
+        <h2>The non-linear case: making Navier–Stokes linear</h2>
       </div>
-      <div class="body-col"><div class="problems"><div class="problem" data-reveal><h4>Why success probability matters</h4><p>Block-encoding only works when the ancilla is measured in the right state. At 2·10⁻⁴ per run, three time steps need thousands of repetitions; at 0.9, almost every run counts. Reducing the norm of the encoded operator is what makes the simulation usable.</p></div></div></div>
+      <div class="body-col" data-reveal><div><figure class="dg" id="fig-qlbm-chain" data-title="Non-linear chain">
+        <script type="application/json">{"w": 1050, "h": 420, "minw": 860, "zones": [{"x": 10, "y": 10, "w": 250, "h": 400, "l": "Classical \u00b7 exact"}, {"x": 280, "y": 300, "w": 490, "h": 110, "l": "Linearise \u00b7 exact transforms", "mine": true}, {"x": 790, "y": 10, "w": 250, "h": 400, "l": "Quantum, then back"}], "nodes": [{"id": "ns", "x": 30, "y": 40, "t": "Navier\u2013Stokes 1D", "s": "isothermal, non-linear", "g": "chain", "mine": true, "note": "the order-2 collision: no circuit can apply it directly.", "o": 0}, {"id": "riem", "x": 30, "y": 140, "t": "Riemann invariants", "s": "exact rewrite", "g": "chain", "mine": true, "note": "two waves travelling in opposite directions.", "o": 1}, {"id": "dec", "x": 30, "y": 240, "t": "Decouple the waves", "s": "the only approximation", "g": "chain", "mine": true, "note": "valid for small-amplitude flows (assumptions A1\u2013A2).", "o": 2}, {"id": "burg", "x": 300, "y": 334, "t": "2 \u00d7 Burgers", "s": "moving frames", "g": "chain", "mine": true, "note": "each wave obeys a Burgers equation in its own frame.", "o": 3, "w": 210}, {"id": "ch", "x": 540, "y": 334, "t": "Cole\u2013Hopf", "s": "\u2192 2 \u00d7 diffusion", "g": "chain", "mine": true, "note": "an exact change of variable turns Burgers into the heat equation, which is linear.", "o": 4, "w": 210}, {"id": "q", "x": 810, "y": 334, "t": "QLBM diffusion", "s": "on the circuit", "g": "chain", "mine": true, "note": "the linear part we already knew how to run.", "o": 5}, {"id": "inv", "x": 810, "y": 190, "t": "Inverse transforms", "s": "exact", "g": "chain", "mine": true, "note": "back from the diffusion variables to the waves.", "o": 6}, {"id": "out", "x": 810, "y": 40, "t": "\u03c1 and u", "s": "compared to Navier\u2013Stokes", "g": "chain", "mine": true, "note": "after 6 steps, the quantum chain follows Navier\u2013Stokes.", "o": 7}], "edges": [{"f": "ns", "t": "riem", "k": "flow"}, {"f": "riem", "t": "dec", "k": "flow"}, {"f": "dec", "t": "burg", "k": "flow", "via": [[135, 302], [135, 365], [300, 365]]}, {"f": "burg", "t": "ch", "k": "flow"}, {"f": "ch", "t": "q", "k": "ai"}, {"f": "q", "t": "inv", "k": "ai"}, {"f": "inv", "t": "out", "k": "flow"}], "loop": [0, 1, 2, 3, 4, 5, 6], "loopEvery": 5000}</script>
+        <div class="dg__plate"><div class="dg__scroll"></div></div>
+        <div class="dg__bar"><div class="dg__filters"><button type="button" data-show="mine" aria-pressed="false" data-note="The full chain, from Navier–Stokes back to ρ and u.">My part</button><button type="button" class="dg__replay" data-replay>▶ Run the chain</button></div>
+          <ul class="dg__legend"><li><i class="mine"></i>Built by me</li><li><i></i>Data flow</li><li><i class="ai"></i>Quantum step</li></ul></div>
+        <p class="dg__note">Hover a step to see what it does.</p>
+        <figcaption><span class="label">Fig. 02 · The U-shaped chain</span>Exact steps everywhere except one, the decoupling of the two waves. Test case: a ring of gas, half compressed, released at rest, oscillating.</figcaption>
+      </figure></div></div>
     </div>
   </section>
-  <div class="wrap"><nav class="next-row" aria-label="Continue"><a href="index.html#projects">Projects <span>→</span></a><a href="project-router.html">IP Router in Ada <span>→</span></a></nav></div>
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">05</span>
+        <h2>Results</h2>
+      </div>
+      <div class="body-col" data-reveal><div class="scroll"><table class="dtable"><thead><tr><th>Circuit (8 nodes, 3 steps)</th><th>Qubits</th><th>CNOT</th><th>Success probability</th></tr></thead><tbody><tr><td class="">1D diffusion, first circuit (FABLE + increments)</td><td class="num">14</td><td class="num">952</td><td class="num">2.2·10⁻⁴</td></tr><tr><td class="">1D advection-diffusion, first circuit</td><td class="num">14</td><td class="num">952</td><td class="num">2.4·10⁻⁴</td></tr><tr><td class="">2D (D2Q9), FABLE</td><td class="num"></td><td class="num"></td><td class="num">5·10⁻⁸</td></tr><tr class="best"><td class="">1D, LCU + QFT</td><td class="num">8</td><td class="num">86</td><td class="num">0.90</td></tr></tbody></table>
+      <p class="fig-caption"><span class="label">Table 02</span>Every circuit matches the classical solver to machine precision; the optimised one also stays usable on real hardware, where only successful runs count.</p></div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">06</span>
+        <h2>What remains hard</h2>
+      </div>
+      <div class="body-col"><div class="problems"><div class="problem" data-reveal><h4>Loading the data</h4><p>Encoding N arbitrary values costs about N gates, which can eat the quantum advantage from the start.</p></div><div class="problem" data-reveal><h4>Post-selection</h4><p>Each step succeeds with probability p; after T steps, pᵀ. That is why the LCU optimisation matters.</p></div><div class="problem" data-reveal><h4>Reading the result</h4><p>Measuring gives one sample at a time: reconstructing the full field takes many runs. Global quantities (mass in a zone, drag) are cheaper.</p></div><div class="problem" data-reveal><h4>Non-linearity</h4><p>Our chain works for small-amplitude flows; turbulent flows remain out of reach for today's methods.</p></div></div></div>
+    </div>
+  </section>
+  <div class="wrap"><nav class="next-row" aria-label="Continue"><a href="index.html#projects">Projects <span>→</span></a><a href="project-echoes.html">Echoes of the Algorithm <span>→</span></a></nav></div>
 </main>
 <footer class="big-footer">
   <div class="wrap">

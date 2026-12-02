@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -62,7 +65,7 @@
       </div>
 
       <figure class="portrait" data-reveal style="--d:.25s">
-        <img src="assets/img/photo.jpg" alt="Portrait of Joachim Mantovani" width="960" height="1113">
+        <img src="assets/img/photo.jpg" alt="Portrait of Joachim Mantovani" width="606" height="757">
         <figcaption class="label"><span>Toulouse</span><span>2026</span></figcaption>
       </figure>
     </div>
@@ -123,10 +126,10 @@
             <p class="label">ENSEEIHT's Junior-Enterprise · 2025–2027</p>
           </div>
           <div class="row__body">
-            <p class="row__desc">I prospect clients and lead first meetings (needs assessment, scoping), then follow
-              projects through delivery as the interface between clients and student consultants. As quality
-              officer, I review contracts and amendments before signature, run the quality action plan, organised
-              a mock audit ahead of the national federation's audit, and train new members.</p>
+            <p class="row__desc">I bring in studies and lead first meetings, then follow them to delivery as the interface
+              between clients and student consultants. As quality officer, I run the ISO 9001-based quality system
+              (process approach, indicators, risks), check every study document before signature, and am accountable
+              for the mandate's action plan being carried out across the teams. I also worked on the mandate's strategy.</p>
             <p class="row__result">€70,305 in revenue: N7 Consulting's best November on record</p>
             <p class="row__result">15+ projects followed · 20+ first meetings · 4 teams under quality review</p>
             <a class="row__link" href="experience-n7-consulting.html">Business development &amp; quality <span class="arr">→</span></a>
@@ -204,10 +207,69 @@
             <p class="label">Hackathon · 72 h · Top 5 · 2026</p>
           </div>
           <div class="row__body">
-            <p class="row__desc">We simulated a lattice Boltzmann scheme (D1Q3) entirely on a quantum circuit in
-              Qiskit, validated against a classical solver. I worked on the shared modelling of the problem, then
-              took charge of the optimisation for the non-linear case.</p>
-            <p class="row__result">14 → 8 qubits · success probability 2.2·10⁻⁴ → 0.90</p>
+            <p class="row__desc">We ran the lattice Boltzmann method for fluids entirely on quantum circuits in Qiskit:
+              1D diffusion and advection, a 2D extension, two circuit optimisations, and a non-linear Navier–Stokes
+              case. I worked on the shared modelling, then took charge of the non-linear case.</p>
+            <p class="row__result">14 → 8 qubits · 952 → 86 CNOT · success probability 2.2·10⁻⁴ → 0.90</p>
+            <ul class="tags"><li>Python</li><li>Qiskit</li><li>Block-encoding</li><li>pytest</li></ul>
+            <a class="row__link" href="project-qlbm.html">Method &amp; results <span class="arr">→</span></a>
+            <a class="row__link" href="https://github.com/Joachim3107/qblm-hackathon" target="_blank" rel="noopener" style="margin-left:18px">Repository <span class="arr">↗</span></a>
+          </div>
+        </li>
+        <li class="row" data-reveal>
+          <span class="label row__idx">02</span>
+          <div>
+            <h3 class="row__title"><a href="project-echoes.html">Echoes of the Algorithm</a></h3>
+            <p class="row__sub">A video game that teaches programming</p>
+            <p class="label">ENSEEIHT long project · team of 5 · 2025–2026</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">A 2D adventure game in Java Swing: story scenes, exploration on a tile map, and code
+              challenges the player must solve to progress. Built over three agile iterations with a clean object design:
+              one coordinating window and five sub-systems (interface, map, player, challenges, saves).</p>
+            <p class="row__result">3 iterations · 6 packages · 25 classes</p>
+            <ul class="tags"><li>Java</li><li>Swing</li><li>Tiled</li><li>Agile</li></ul>
+            <a class="row__link" href="project-echoes.html">Game &amp; architecture <span class="arr">→</span></a>
+          </div>
+        </li>
+        <li class="row" data-reveal>
+          <span class="label row__idx">03</span>
+          <div>
+            <h3 class="row__title">Order of Malta</h3>
+            <p class="row__sub">Community Volunteering</p>
+            <p class="label">Toulouse · 2021–2025</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">Street outreach to homeless people with the Order of Malta, and volunteering with the
+              residents of the Marengo-Jolimont residence.</p>
+            <p class="row__result">4 years of commitment</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 03 PROJECTS ================= -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">03</span>
+        <h2>Projects</h2>
+        <a class="section__more" href="https://github.com/Joachim3107" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <ol class="rows">
+        <li class="row" data-reveal>
+          <span class="label row__idx">01</span>
+          <div>
+            <h3 class="row__title"><a href="project-qlbm.html">Quantum Lattice Boltzmann</a></h3>
+            <p class="row__sub">Fluid simulation on a quantum circuit</p>
+            <p class="label">Hackathon · 72 h · Top 5 · 2026</p>
+          </div>
+          <div class="row__body">
+            <p class="row__desc">We ran the lattice Boltzmann method for fluids entirely on quantum circuits in Qiskit:
+              1D diffusion and advection, a 2D extension, two circuit optimisations, and a non-linear Navier–Stokes
+              case. I worked on the shared modelling, then took charge of the non-linear case.</p>
+            <p class="row__result">14 → 8 qubits · 952 → 86 CNOT · success probability 2.2·10⁻⁴ → 0.90</p>
             <ul class="tags"><li>Python</li><li>Qiskit</li><li>Block-encoding</li><li>pytest</li></ul>
             <a class="row__link" href="project-qlbm.html">Method &amp; results <span class="arr">→</span></a>
             <a class="row__link" href="https://github.com/Joachim3107/qblm-hackathon" target="_blank" rel="noopener" style="margin-left:18px">Repository <span class="arr">↗</span></a>
@@ -232,7 +294,7 @@
         <li class="row" data-reveal>
           <span class="label row__idx">03</span>
           <div>
-            <h3 class="row__title">AI Meal &amp; Grocery Planner</h3>
+            <h3 class="row__title"><a href="project-grocery.html">AI Meal &amp; Grocery Planner</a></h3>
             <p class="row__sub">Personal web app</p>
             <p class="label">Personal · 2026 · installable PWA</p>
           </div>
@@ -242,6 +304,7 @@
               ingredients by an LLM behind serverless endpoints, so the API key never reaches the phone.</p>
             <p class="row__result">Mobile-first PWA · OpenAI or Anthropic · deployable on Vercel</p>
             <ul class="tags"><li>JavaScript</li><li>Python</li><li>LLM APIs</li><li>Serverless</li></ul>
+            <a class="row__link" href="project-grocery.html">How it works <span class="arr">→</span></a>
           </div>
         </li>
         <li class="row" data-reveal>

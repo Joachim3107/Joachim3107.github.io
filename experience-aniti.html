@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -38,13 +41,12 @@
       <div data-stagger>
         <p class="d-hero__kicker label" data-reveal>AI evaluation <i></i> Research internship · ANITI / IRIT · Jun–Jul 2026</p>
         <h1 data-reveal>ANITI · <em>AI grading</em></h1>
-        <p class="d-hero__lead" data-reveal>In a team of three, I built the evaluation side of a gamified platform for ENSEEIHT's object-oriented programming course: ten progressive labs in which students build a Snake game in Java, get hints from a RAG assistant, and receive a pre-correction that the teacher validates.</p><p class="d-hero__lead" data-reveal>I maintained two of the platform's components: the <strong>grading pipeline</strong>, which checks a submission deterministically before asking a constrained LLM judge for pedagogical feedback, and the <strong>analytics dashboard</strong>, which turns every trace into progress views and integrity flags for the teacher.</p>
+        <p class="d-hero__lead" data-reveal>In a team of three, I built the evaluation side of a gamified learning platform for programming courses. It is piloted on ENSEEIHT's object-oriented programming course: ten progressive labs in which students build a Snake game in Java, get hints from a RAG assistant, and receive a pre-correction that the teacher validates.</p><p class="d-hero__lead" data-reveal>I maintained two of the platform's components: the <strong>grading pipeline</strong>, which checks a submission deterministically before asking a constrained LLM judge for pedagogical feedback, and the <strong>analytics dashboard</strong>, which turns every trace into progress views and integrity flags for the teacher.</p>
       </div>
       <figure class="gfx" data-model="aniti" data-reveal style="--d:.2s">
         <div class="gfx__plate"><canvas class="gfx__canvas" aria-hidden="true"></canvas>
           <span class="gfx__axis">Fig. 01 · Platform</span><span class="gfx__scale">Hover a part</span><span class="gfx__label"></span></div>
-        <div class="gfx__parts" role="group" aria-label="Parts"><button type="button" class="" data-part="app" data-note="React labs, quizzes and submissions: built by a teammate." aria-pressed="false">Student app</button><button type="button" class="mine" data-part="grading" data-note="Mine: static checks, gate and the LLM judge." aria-pressed="false">Grading pipeline</button><button type="button" class="mine" data-part="feedback" data-note="Mine: the structured feedback the student reads." aria-pressed="false">Feedback grid</button><button type="button" class="mine" data-part="sandbox" data-note="Mine: javac in a throw-away, network-less container." aria-pressed="false">Docker sandbox</button><button type="button" class="" data-part="gpu" data-note="IRIT's OcciData nodes serving Qwen2.5-Coder 14B." aria-pressed="false">GPU cluster</button><button type="button" class="mine" data-part="dashboard" data-note="Mine: progress views and integrity flags for the teacher." aria-pressed="false">Analytics</button></div>
-        <p class="gfx__note">Hover the figure or pick a part.</p>
+        <div class="gfx__parts" role="group" aria-label="Parts"><button type="button" class="" data-part="app" data-note="React labs, quizzes and submissions: built by a teammate." aria-pressed="false">Student app</button><button type="button" class="mine" data-part="grading" data-note="Mine: static checks, gate and the LLM judge." aria-pressed="false">Grading pipeline</button><button type="button" class="mine" data-part="feedback" data-note="Mine: the structured feedback the student reads." aria-pressed="false">Feedback grid</button><button type="button" class="mine" data-part="sandbox" data-note="Mine: javac in a throw-away, network-less container." aria-pressed="false">Docker sandbox</button><button type="button" class="" data-part="gpu" data-note="IRIT's OcciData nodes serving Qwen2.5-Coder 14B." aria-pressed="false">GPU cluster</button><button type="button" class="mine" data-part="dashboard" data-note="Mine: progress views and integrity flags for the teacher." aria-pressed="false">Analytics</button></div><p class="gfx__note">Hover the figure or pick a part.</p>
         <figcaption><span class="label">Fig. 01 · The platform</span>Highlighted buttons are the parts I built. Hover the figure or pick a part.</figcaption>
       </figure>
     </div>
@@ -57,13 +59,13 @@
         <h2>The project</h2>
       </div>
       <div class="body-col" data-reveal><div>
-          <div class="prose"><p>ENSEEIHT's object-oriented programming course (TOB) turned into a <strong>gamified,
-          sovereign learning platform</strong>: students progress through ten labs that build a Snake game in Java,
-          each unlocked by the previous quiz and submission. An AI assistant, “Kiwi”, gives hints without giving the
+          <div class="prose"><p>A <strong>gamified, sovereign learning platform</strong> meant for every programming course
+          at ENSEEIHT. The pilot is the object-oriented programming course (TOB): students progress through ten labs that
+          build a Snake game in Java, each unlocked by the previous quiz and submission. An AI assistant, “Kiwi”, gives hints without giving the
           answer; every submission gets an automatic pre-correction that the teacher validates. Everything runs on IRIT's
-          own servers, so student data never leaves the institution. Research internship at ANITI, hosted at IRIT and supervised by Ms Ouederni.</p></div>
+          own servers. The goal beyond the pilot: extend the platform to all of the school's programming courses. Research internship at ANITI, hosted at IRIT and supervised by Ms Ouederni.</p></div>
           <div class="kpis"><div>10<small>progressive labs</small></div><div>3<small>engineers · 3 bricks</small></div>
-            <div>14B<small>LLM, self-hosted</small></div><div>0<small>student data outside IRIT</small></div></div>
+            <div>14B<small>LLM, self-hosted</small></div><div>1 → all<small>pilot course → every programming course</small></div></div>
           <div class="bricks">
             <div class="brick"><p class="label"><span>Brick 01</span><span>Teammate</span></p><h4>Learning app</h4>
               <p>React interface for students and teacher: labs, quizzes, submissions, progressive unlocking.</p></div>
