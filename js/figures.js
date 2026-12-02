@@ -30,7 +30,7 @@
 
   /* ---------- the pen ---------- */
   class Pen {
-    constructor() { this.p = []; this.lines = []; this.parts = []; this.anchors = {}; this.cur = 0; this.m = I(); this.rand = seeded(7); }
+    constructor() { this.p = []; this.rgb = null; this.lines = []; this.parts = []; this.anchors = {}; this.cur = 0; this.m = I(); this.rand = seeded(7); }
     part(id) { let i = this.parts.indexOf(id); if (i < 0) { this.parts.push(id); i = this.parts.length - 1; } this.cur = i + 1; return this; }
     none() { this.cur = 0; return this; }
     with(t, fn) { const s = this.m; this.m = mul(s, t); fn(this); this.m = s; return this; }
@@ -101,14 +101,14 @@
   // Rasterise an image (data-src) or a text (data-text) into a mask for "extrude".
   function makeMask(fig) {
     return new Promise((resolve) => {
-      const W = fig.dataset.src ? 190 : 220, H = fig.dataset.src ? 164 : 140, c = document.createElement("canvas");
+      const W = fig.dataset.src ? 240 : 220, H = fig.dataset.src ? 206 : 140, c = document.createElement("canvas");
       c.width = W; c.height = H;
       const g = c.getContext("2d", { willReadFrequently: true });
       const done = () => {
         const d = g.getImageData(0, 0, W, H).data, cells = [];
         for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
           const i = (y * W + x) * 4, a = d[i + 3];
-          if (a > 110) { const lum = (0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]) / 255; cells.push([x, y, lum]); }
+          if (a > 110) { const lum = (0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]) / 255; cells.push([x, y, lum, d[i], d[i + 1], d[i + 2]]); }
         }
         resolve({ W, H, cells });
       };
@@ -245,7 +245,7 @@
         } else r = dot * 0.75;
         r *= pts[o + 8];
         const depth = 0.55 + 0.45 * ((z / R) * 0.5 + 0.5);
-        let col = INK, a = 0.82 * depth;
+        let col = P.rgb ? P.rgb[i] : INK, a = (P.rgb ? 0.95 : 0.82) * depth;
         if (focus) { if (part === focus) { col = ACC; a = 0.95; r *= 1.1; } else a *= 0.22; }
         ctx.fillStyle = `rgba(${col},${a.toFixed(3)})`;
         ctx.beginPath(); ctx.arc(sx, sy2, r, 0, 6.2832); ctx.fill();
@@ -497,23 +497,19 @@
 
   // Extruded logo or wordmark from a 2D mask; darker pixels give larger dots.
   register("extrude", (P, m) => {
-    const u = 6 / m.W, depth = 0.5, has = new Set(m.cells.map(([x, y]) => x + "," + y));
-    const step = 1;
-    m.cells.forEach(([x, y, lum]) => {
-      const X = (x - m.W / 2) * u, Y = (m.H / 2 - y) * u;
-      const size = 0.7 + (1 - lum) * 0.9;
-      if (x % step === 0 && y % step === 0) {
-        P.pt(X, Y, depth / 2, 0, 0, 1, 0, size);
-        P.pt(X, Y, -depth / 2, 0, 0, -1, 0, size);
-      }
-      // side walls where a neighbour is empty
-      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => {
-        if (has.has(x + dx + "," + (y + dy))) return;
-        if ((x + y) % 2) return;
-        for (let k = 1; k < 4; k++) P.pt(X + dx * u * 0.5, Y - dy * u * 0.5, -depth / 2 + (k / 4) * depth, dx, -dy, 0, 0, 0.8);
-      });
+    // The logo is printed in coloured dots on a thin card, with a faint shadow layer behind it.
+    const u = 6 / m.W, rgb = [];
+    const keep = (x, y) => (x + y) % 2 === 0;           // checkerboard halftone grid
+    const cells = m.cells.filter(([x, y]) => keep(x, y));
+    cells.forEach(([x, y]) => {                         // shadow first, so the print sits on top
+      P.pt((x - m.W / 2) * u + 0.06, (m.H / 2 - y) * u - 0.08, -0.15, 0, 0, 1, 1, 0.55); rgb.push("205,202,193");
     });
-    return { yaw: -0.3, pitch: 0.12, fill: 0.6, spacing: 0.022, dot: 1.25, light: [-0.7, 0.5, 0.25] };
+    cells.forEach(([x, y, lum, r, g, b]) => {
+      const k = 0.8;                                    // print a little darker than the source
+      P.pt((x - m.W / 2) * u, (m.H / 2 - y) * u, 0.15, 0, 0, 1, 0, 0.75 + (1 - lum) * 0.5); rgb.push(`${Math.round(r * k)},${Math.round(g * k)},${Math.round(b * k)}`);
+    });
+    P.rgb = rgb;
+    return { yaw: -0.28, pitch: 0.14, fill: 0.64, spacing: 0.012, dot: 1.0, light: [0, 1, 0] };
   });
 
   document.querySelectorAll(".gfx").forEach(setup);
