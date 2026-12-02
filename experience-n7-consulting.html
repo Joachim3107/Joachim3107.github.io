@@ -40,13 +40,12 @@
         <h1 data-reveal>N7 Consulting</h1>
         <p class="d-hero__lead" data-reveal>N7 Consulting is ENSEEIHT's Junior-Enterprise: students carry out paid engineering projects for companies, under the rules of the French Junior-Enterprise federation.</p><p class="d-hero__lead" data-reveal>I hold two roles. As <strong>business developer</strong>, I find clients, lead first meetings and follow projects to delivery. As <strong>quality officer</strong>, I make sure every document and process holds up to the federation's audit.</p>
       </div>
-      <figure class="dg" id="fig-n7c-hero" data-title="Project lifecycle" data-reveal style="--d:.2s">
-        <script type="application/json">{"w": 680, "h": 390, "fs": 1.2, "minw": 520, "nodes": [{"id": "prospect", "x": 20, "y": 30, "t": "Prospecting", "s": "target clients", "g": "biz", "mine": true, "note": "opening conversations with companies whose needs fit students' skills.", "w": 190, "h": 60}, {"id": "meeting", "x": 245, "y": 30, "t": "First meeting", "s": "needs \u00b7 scoping", "g": "biz", "mine": true, "note": "20+ led: reformulating the need into a project scope.", "w": 190, "h": 60}, {"id": "proposal", "x": 470, "y": 30, "t": "Proposal", "s": "method \u00b7 budget", "g": "biz", "mine": false, "note": "the commercial proposal sent to the client.", "w": 190, "h": 60}, {"id": "contract", "x": 470, "y": 170, "t": "Contract review", "s": "before signature", "g": "quality", "mine": true, "note": "agreements, amendments and mission summaries checked for consistency.", "w": 190, "h": 60}, {"id": "follow", "x": 245, "y": 170, "t": "Follow-up", "s": "client \u2194 consultants", "g": "biz", "mine": true, "note": "15+ projects followed through delivery.", "w": 190, "h": 60}, {"id": "delivery", "x": 20, "y": 170, "t": "Delivery", "s": "acceptance", "g": "biz", "mine": false, "note": "final acceptance by the client.", "w": 190, "h": 60}, {"id": "quality", "x": 245, "y": 310, "t": "Quality system", "s": "audit \u00b7 training", "g": "quality", "mine": true, "note": "ready for the national federation's audit.", "w": 190, "h": 60}], "edges": [{"f": "prospect", "t": "meeting", "k": "flow"}, {"f": "meeting", "t": "proposal", "k": "flow"}, {"f": "proposal", "t": "contract", "k": "flow"}, {"f": "contract", "t": "follow", "k": "flow"}, {"f": "follow", "t": "delivery", "k": "flow"}, {"f": "contract", "t": "quality", "k": "opt", "via": [[565, 230], [565, 340], [435, 340]]}, {"f": "follow", "t": "quality", "k": "opt"}]}</script>
-        <div class="dg__plate dg__plate--hero"><div class="dg__scroll"></div></div>
-        <div class="dg__bar"><div class="dg__filters"><button type="button" data-show="biz" aria-pressed="false" data-note="From first contact to delivery.">Business development</button><button type="button" data-show="quality" aria-pressed="false" data-note="Documents and processes that hold up to an audit.">Quality</button><button type="button" class="dg__replay" data-replay>▶ Trace</button></div>
-          <ul class="dg__legend"><li><i class="mine"></i>Built by me</li><li><i></i>Data flow</li><li><i class="opt"></i>Optional / loop</li></ul></div>
-        <p class="dg__note"></p>
-        <figcaption><span class="label">Fig. 01 · Project lifecycle</span>Hover a step to see what it connects to.</figcaption>
+      <figure class="gfx" data-model="n7c" data-reveal style="--d:.2s">
+        <div class="gfx__plate"><canvas class="gfx__canvas" aria-hidden="true"></canvas>
+          <span class="gfx__axis">Fig. 01 · Mandate</span><span class="gfx__scale">Hover a part</span><span class="gfx__label"></span></div>
+        <div class="gfx__parts" role="group" aria-label="Parts"><button type="button" class="mine" data-part="meeting" data-note="20+ first meetings led: needs assessment and scoping." aria-pressed="false">Client meetings</button><button type="button" class="mine" data-part="contracts" data-note="Agreements and amendments reviewed before signature." aria-pressed="false">Contracts</button><button type="button" class="mine" data-part="quality" data-note="Action plan, mock audit, member training." aria-pressed="false">Quality system</button><button type="button" class="" data-part="revenue" data-note="€70,305 in November: the best November on record." aria-pressed="false">Revenue</button></div>
+        <p class="gfx__note">Hover the figure or pick a part.</p>
+        <figcaption><span class="label">Fig. 01 · The mandate</span>Hover the figure or pick a part.</figcaption>
       </figure>
     </div>
   </section>
@@ -55,6 +54,22 @@
     <div class="wrap">
       <div class="section__head" data-reveal>
         <span class="label">01</span>
+        <h2>Project lifecycle</h2>
+      </div>
+      <div class="body-col" data-reveal><div><figure class="dg" id="fig-n7c-hero" data-title="Project lifecycle">
+        <script type="application/json">{"w": 680, "h": 390, "fs": 1.2, "minw": 520, "nodes": [{"id": "prospect", "x": 20, "y": 30, "t": "Prospecting", "s": "target clients", "g": "biz", "mine": true, "note": "opening conversations with companies whose needs fit students' skills.", "w": 190, "h": 60}, {"id": "meeting", "x": 245, "y": 30, "t": "First meeting", "s": "needs \u00b7 scoping", "g": "biz", "mine": true, "note": "20+ led: reformulating the need into a project scope.", "w": 190, "h": 60}, {"id": "proposal", "x": 470, "y": 30, "t": "Proposal", "s": "method \u00b7 budget", "g": "biz", "mine": false, "note": "the commercial proposal sent to the client.", "w": 190, "h": 60}, {"id": "contract", "x": 470, "y": 170, "t": "Contract review", "s": "before signature", "g": "quality", "mine": true, "note": "agreements, amendments and mission summaries checked for consistency.", "w": 190, "h": 60}, {"id": "follow", "x": 245, "y": 170, "t": "Follow-up", "s": "client \u2194 consultants", "g": "biz", "mine": true, "note": "15+ projects followed through delivery.", "w": 190, "h": 60}, {"id": "delivery", "x": 20, "y": 170, "t": "Delivery", "s": "acceptance", "g": "biz", "mine": false, "note": "final acceptance by the client.", "w": 190, "h": 60}, {"id": "quality", "x": 245, "y": 310, "t": "Quality system", "s": "audit \u00b7 training", "g": "quality", "mine": true, "note": "ready for the national federation's audit.", "w": 190, "h": 60}], "edges": [{"f": "prospect", "t": "meeting", "k": "flow"}, {"f": "meeting", "t": "proposal", "k": "flow"}, {"f": "proposal", "t": "contract", "k": "flow"}, {"f": "contract", "t": "follow", "k": "flow"}, {"f": "follow", "t": "delivery", "k": "flow"}, {"f": "contract", "t": "quality", "k": "opt", "via": [[565, 230], [565, 340], [435, 340]]}, {"f": "follow", "t": "quality", "k": "opt"}]}</script>
+        <div class="dg__plate"><div class="dg__scroll"></div></div>
+        <div class="dg__bar"><div class="dg__filters"><button type="button" data-show="biz" aria-pressed="false" data-note="From first contact to delivery.">Business development</button><button type="button" data-show="quality" aria-pressed="false" data-note="Documents and processes that hold up to an audit.">Quality</button><button type="button" class="dg__replay" data-replay>▶ Trace</button></div>
+          <ul class="dg__legend"><li><i class="mine"></i>Built by me</li><li><i></i>Data flow</li><li><i class="opt"></i>Optional / loop</li></ul></div>
+        <p class="dg__note"></p>
+        <figcaption><span class="label">Fig. 01 · Project lifecycle</span>Hover a step to see what it connects to.</figcaption>
+      </figure></div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">02</span>
         <h2>Results</h2>
       </div>
       <dl class="specs"><div class="spec" data-reveal><dt>€70,305</dt><dd>Revenue in November during our mandate: N7 Consulting's best November on record.</dd></div><div class="spec" data-reveal><dt>15+ projects</dt><dd>Followed from first meeting to delivery, as the interface between clients and student consultants.</dd></div><div class="spec" data-reveal><dt>20+ first meetings</dt><dd>Led with prospective clients: needs assessment, presentation of N7 Consulting's expertise, scoping.</dd></div><div class="spec" data-reveal><dt>4 teams</dt><dd>Steered through the quality process as quality officer.</dd></div></dl>
@@ -63,7 +78,7 @@
   <section class="section">
     <div class="wrap">
       <div class="section__head" data-reveal>
-        <span class="label">02</span>
+        <span class="label">03</span>
         <h2>What I do</h2>
       </div>
       <dl class="specs"><div class="spec" data-reveal><dt>Prospecting</dt><dd>Identifying companies whose engineering needs match students' skills, and opening the conversation.</dd></div><div class="spec" data-reveal><dt>First meeting</dt><dd>Understanding the actual need, presenting what N7 Consulting can deliver, and turning it into a project scope.</dd></div><div class="spec" data-reveal><dt>Contract review</dt><dd>Checking agreements, amendments and mission summaries before signature: consistency between documents, amounts, deadlines and legal requirements.</dd></div><div class="spec" data-reveal><dt>Follow-up</dt><dd>Keeping client and consultants aligned through delivery, and handling changes through amendments.</dd></div><div class="spec" data-reveal><dt>Quality system</dt><dd>Running the quality action plan, organising a mock audit ahead of the national federation's audit, and training new members on processes, risks and non-conformities.</dd></div></dl>
@@ -72,7 +87,7 @@
   <section class="section">
     <div class="wrap">
       <div class="section__head" data-reveal>
-        <span class="label">03</span>
+        <span class="label">04</span>
         <h2>What it taught me</h2>
       </div>
       <div class="body-col"><div class="problems"><div class="problem" data-reveal><h4>A need is rarely the first thing a client says</h4><p>First meetings are about reformulating: the request that arrives is often a solution; the scope has to be rebuilt from the problem.</p></div><div class="problem" data-reveal><h4>Quality is a business tool</h4><p>A clean, consistent contract protects the client, the consultant and the association. Reviewing documents before signature costs minutes; fixing them afterwards costs amendments and trust.</p></div></div></div>
@@ -81,7 +96,7 @@
   <section class="section">
     <div class="wrap">
       <div class="section__head" data-reveal>
-        <span class="label">04</span>
+        <span class="label">05</span>
         <h2>Confidentiality</h2>
       </div>
       <div class="body-col" data-reveal><div class="prose"><p>Client names, contracts and project content stay confidential. Figures above are aggregated.</p></div></div>
@@ -106,5 +121,6 @@
 </footer>
 <script src="js/main.js"></script>
 <script src="js/diagram.js"></script>
+<script src="js/figures.js"></script>
 </body>
 </html>

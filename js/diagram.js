@@ -19,8 +19,13 @@
     return n;
   };
 
+  const LH = 17;
+  function classHeight(n) {
+    const a = (n.attrs || []).length, o = (n.ops || []).length;
+    return 12 + (n.st ? 15 : 0) + 22 + 8 + a * LH + (a ? 8 : 0) + o * LH + (o ? 8 : 0);
+  }
   function box(n) {
-    const w = n.w || NW, h = n.h || NH;
+    const w = n.w || NW, h = n.h || (n.kind === "class" ? classHeight(n) : NH);
     return { x: n.x, y: n.y, w, h, cx: n.x + w / 2, cy: n.y + h / 2, r: n.x + w, b: n.y + h };
   }
 
@@ -69,6 +74,22 @@
         markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
       el("path", { d: "M0 1 L9 5 L0 9 z", class: `dg-arrow dg-arrow--${k}` }, m);
     });
+    // UML: hollow triangle (inheritance), open arrow (dependency)
+    const mi = el("marker", { id: `${fig.id}-m-inherit`, viewBox: "0 0 14 14", refX: 13, refY: 7,
+      markerWidth: 13, markerHeight: 13, markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M1 1 L13 7 L1 13 z", class: "dg-arrow dg-arrow--inherit" }, mi);
+    const mu = el("marker", { id: `${fig.id}-m-use`, viewBox: "0 0 12 12", refX: 11, refY: 6,
+      markerWidth: 11, markerHeight: 11, markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M1 1 L11 6 L1 11", class: "dg-arrow dg-arrow--use" }, mu);
+
+    // zones (background panels with a mono label)
+    (spec.zones || []).forEach((z, i) => {
+      const g = el("g", { class: "dg-zone" + (z.mine ? " dg-zone--mine" : "") }, svg);
+      g.style.setProperty("--o", i * 0.5);
+      el("rect", { x: z.x, y: z.y, width: z.w, height: z.h, rx: 3 }, g);
+      const t = el("text", { x: z.x + 12, y: z.y + 18, class: "dg-zlabel", "font-size": 11.5 * (spec.fs || 1) }, g);
+      t.textContent = z.l;
+    });
 
     const byId = {};
     spec.nodes.forEach((n, i) => { byId[n.id] = { ...n, box: box(n), o: n.o ?? i }; });
@@ -78,9 +99,10 @@
     const edges = spec.edges.map((e, i) => {
       const a = byId[e.f], b = byId[e.t];
       const kind = e.k || "flow";
+      const dashed = kind === "opt" || kind === "use";
       const p = el("path", {
-        d: route(a.box, b.box, e.via), class: `dg-edge dg-edge--${kind}`, pathLength: 1,
-        "marker-end": `url(#${fig.id}-m-${kind})`,
+        d: route(a.box, b.box, e.via), class: `dg-edge dg-edge--${kind}`, ...(dashed ? {} : { pathLength: 1 }),
+        "marker-end": `url(#${fig.id}-m-${kind === "inherit" ? "inherit" : kind === "use" ? "use" : kind})`,
       }, gEdges);
       p.style.setProperty("--o", e.o ?? Math.max(a.o, b.o) + i * 0.15);
       p.dataset.f = e.f; p.dataset.t = e.t; p.dataset.k = kind;
@@ -99,6 +121,28 @@
       g.dataset.g = n.g || "";
       el("rect", { x, y, width: w, height: h, rx: 2, class: "dg-box" }, g);
       if (n.mine) el("rect", { x: x + 4, y: y + 4, width: 6, height: 6, class: "dg-tick" }, g);
+      if (n.kind === "class") {
+        let yy = y + 12;
+        if (n.st) { yy += 11; const st = el("text", { x: cx, y: yy, "text-anchor": "middle", "font-size": 11.5, class: "dg-stereo" }, g); st.textContent = n.st; yy += 4; }
+        yy += 17;
+        const tt = el("text", { x: cx, y: yy, "text-anchor": "middle", "font-size": 15, class: "dg-title" + (n.abstract ? " dg-title--abs" : "") }, g);
+        tt.textContent = n.t;
+        yy += 9;
+        const line = (yl) => el("line", { x1: x, x2: x + w, y1: yl, y2: yl, class: "dg-sep" }, g);
+        const rows = (list, cls) => {
+          line(yy); yy += 4;
+          list.forEach((r) => {
+            yy += LH;
+            const tx = el("text", { x: x + 12, y: yy - 4, "font-size": 12.5, class: cls }, g);
+            tx.textContent = r;
+          });
+          yy += 4;
+        };
+        if ((n.attrs || []).length) rows(n.attrs, "dg-attr");
+        if ((n.ops || []).length) rows(n.ops, "dg-op");
+        n.el = g;
+        return;
+      }
       const fs = spec.fs || 1;
       wrapText(g, n.t, cx, n.s ? cy - 4 * fs : cy + 5 * fs, 15 * fs, "dg-title", Math.floor(w / (8.4 * fs)));
       if (n.s) wrapText(g, n.s, cx, cy + 15 * fs, 11 * fs, "dg-sub", Math.floor(w / (6.7 * fs)));
@@ -123,7 +167,7 @@
       p.label = t;
     });
 
-    return { svg, edges, byId };
+    return { svg, edges, byId, spec };
   }
 
   // One dot runs along each edge once, eased, in the given order.
@@ -153,7 +197,7 @@
     parseFloat(a.style.getPropertyValue("--o")) - parseFloat(b.style.getPropertyValue("--o")));
 
   function init(fig) {
-    const { svg, edges, byId } = build(fig);
+    const { svg, edges, byId, spec } = build(fig);
     const note = fig.querySelector(".dg__note");
     const buttons = [...fig.querySelectorAll("[data-show]")];
     const replay = fig.querySelector("[data-replay]");
@@ -233,11 +277,25 @@
       pulse(svg, ordered(edges), 160);
     });
 
+    // optional live loop: a request keeps travelling along spec.loop (edge indices)
+    let loopTimer = null, visible = true;
+    const startLoop = () => {
+      if (!animOK() || loopTimer) return;
+      const path = spec.loop.map((i) => edges[i]);
+      const run = () => { if (visible && !fig.classList.contains("is-focus")) pulse(svg, path, 260); };
+      loopTimer = setInterval(run, spec.loopEvery || 4200);
+      new IntersectionObserver((en) => { visible = en.some((x) => x.isIntersecting); }).observe(fig);
+    };
+
     // first appearance: draw, then trace the whole path once
     const reveal = () => {
       fig.classList.add("is-in");
       const last = Math.max(...edges.map((e) => parseFloat(e.style.getPropertyValue("--o")) || 0));
-      setTimeout(() => { fig.classList.add("is-drawn"); pulse(svg, ordered(edges), 140); }, 900 + last * 90);
+      setTimeout(() => {
+        fig.classList.add("is-drawn");
+        pulse(svg, ordered(edges), 140);
+        if (spec.loop) startLoop();
+      }, 900 + last * 90);
     };
     if (animOK() && "IntersectionObserver" in window) {
       const io = new IntersectionObserver((entries) => {
