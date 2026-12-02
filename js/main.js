@@ -66,3 +66,24 @@ document.querySelectorAll(".diagram").forEach((d) => {
     else { delete d.dataset.focus; }
   }));
 });
+
+/* Screenshot player: crossfade, auto-advance while visible, tabs */
+document.querySelectorAll(".shots").forEach((fig) => {
+  const imgs = [...fig.querySelectorAll(".shots__stage img")];
+  const btns = [...fig.querySelectorAll("[data-shot]")];
+  const note = fig.querySelector(".gfx__note");
+  const bar = fig.querySelector(".shots__progress");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, timer = null, visible = false, auto = !reduce;
+  const show = (k) => {
+    i = (k + imgs.length) % imgs.length;
+    imgs.forEach((im, j) => im.classList.toggle("is-on", j === i));
+    btns.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+    if (note) note.textContent = btns[i] ? btns[i].dataset.note : "";
+    if (bar) { fig.classList.remove("is-playing"); void bar.offsetWidth; if (auto && visible) fig.classList.add("is-playing"); }
+  };
+  const loop = () => { clearInterval(timer); if (auto && visible) timer = setInterval(() => show(i + 1), 4500); };
+  btns.forEach((b, j) => b.addEventListener("click", () => { auto = false; clearInterval(timer); fig.classList.remove("is-playing"); show(j); }));
+  if ("IntersectionObserver" in window) new IntersectionObserver((en) => { visible = en.some((x) => x.isIntersecting); show(i); loop(); }, { threshold: 0.3 }).observe(fig);
+  show(0);
+});

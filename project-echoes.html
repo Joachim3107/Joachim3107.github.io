@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Echoes of the Algorithm · Java game | Joachim Mantovani</title>
-  <meta name="description" content="ENSEEIHT long project: a 2D adventure game in Java Swing that teaches programming through code challenges.">
+  <meta name="description" content="ENSEEIHT long project: a 2D adventure game in Java Swing to learn programming through play; every level is passed by solving a code challenge.">
   <meta name="theme-color" content="#f8f7f3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,15 +39,16 @@
   <section class="d-hero">
     <div class="wrap d-hero__grid">
       <div data-stagger>
-        <p class="d-hero__kicker label" data-reveal>Object-oriented design <i></i> ENSEEIHT long project · team of 5 · 2025–2026</p>
+        <p class="d-hero__kicker label" data-reveal>Learning by playing <i></i> ENSEEIHT long project · team of 5 · 2025–2026</p>
         <h1 data-reveal>Echoes of the <em>Algorithm</em></h1>
-        <p class="d-hero__lead" data-reveal>A 2D adventure game that teaches programming. The player explores a world corrupted by a failing AI: story scenes in visual-novel style, exploration on a tile map, and code challenges to solve to move forward.</p><p class="d-hero__lead" data-reveal>Built in Java Swing by a team of five over three agile iterations, for the object-oriented programming course. The brief was clear: focus on the game's logic and object design, not on the assets.</p>
+        <p class="d-hero__lead" data-reveal>A 2D adventure game whose goal is to <strong>learn to code by playing</strong>. The player wakes up in a world corrupted by a failing AI and explores it map by map. To pass each level, they must <strong>solve a code challenge</strong>: a short lesson, a piece of Java to complete, a hint if needed.</p><p class="d-hero__lead" data-reveal>Eight challenges take the player from a first variable to stacks, lists, abstract classes, streams and generics. Built in Java Swing by a team of five over three agile iterations, for the object-oriented programming course.</p>
       </div>
-      <figure class="gfx" data-model="game" data-reveal style="--d:.2s">
-        <div class="gfx__plate"><canvas class="gfx__canvas" aria-hidden="true"></canvas>
-          <span class="gfx__axis">Fig. 01 · Game</span><span class="gfx__scale">Hover a part</span><span class="gfx__label"></span></div>
-        <div class="gfx__parts" role="group" aria-label="Parts"><button type="button" class="" data-part="map" data-note="Levels drawn in Tiled, loaded from JSON, with walls and collisions." aria-pressed="false">Tile map</button><button type="button" class="" data-part="hero" data-note="Keyboard control, collisions, triggers." aria-pressed="false">Player</button><button type="button" class="" data-part="challenge" data-note="Fix or complete code to unlock the way." aria-pressed="false">Code challenge</button><button type="button" class="" data-part="narration" data-note="Dialogue tree with choices, portraits and backgrounds." aria-pressed="false">Narration</button></div><p class="gfx__note">Hover the figure or pick a part.</p>
-        <figcaption><span class="label">Fig. 01 · The game</span>Hover the figure or pick a part.</figcaption>
+      <figure class="shots" data-reveal style="--d:.2s">
+        <div class="shots__frame"><div class="shots__bar"><i></i><i></i><i></i><span>Echoes of the Algorithm</span></div>
+          <div class="shots__stage"><img src="assets/img/echoes/story.jpg" alt="Story screen of Echoes of the Algorithm" loading="lazy"><img src="assets/img/echoes/map.jpg" alt="Exploration screen of Echoes of the Algorithm" loading="lazy"><img src="assets/img/echoes/lesson.jpg" alt="Lesson screen of Echoes of the Algorithm" loading="lazy"><img src="assets/img/echoes/editor.jpg" alt="Challenge screen of Echoes of the Algorithm" loading="lazy"><img src="assets/img/echoes/hint.jpg" alt="Hint screen of Echoes of the Algorithm" loading="lazy"><img src="assets/img/echoes/success.jpg" alt="Level passed screen of Echoes of the Algorithm" loading="lazy"><img src="assets/img/echoes/dungeon.jpg" alt="Last map screen of Echoes of the Algorithm" loading="lazy"><span class="shots__progress"></span></div></div>
+        <div class="gfx__parts" role="group" aria-label="Screens"><button type="button" data-shot="0" data-note="Story scenes in visual-novel style: dialogues, choices, portraits." aria-pressed="false">Story</button><button type="button" data-shot="1" data-note="The village tutorial map, built in Tiled. Some tiles trigger a challenge." aria-pressed="false">Exploration</button><button type="button" data-shot="2" data-note="Before each challenge, a short lesson with an example." aria-pressed="false">Lesson</button><button type="button" data-shot="3" data-note="Complete the code to clear the way." aria-pressed="false">Challenge</button><button type="button" data-shot="4" data-note="Stuck? A hint, without giving the answer." aria-pressed="false">Hint</button><button type="button" data-shot="5" data-note="Correct: feedback, then back to the map with the path unlocked." aria-pressed="false">Level passed</button><button type="button" data-shot="6" data-note="Advanced challenges in the last map, up to the final boss and the closing cutscene." aria-pressed="false">Last map</button></div>
+        <p class="gfx__note"></p>
+        <figcaption><span class="label">Fig. 01 · The game</span>Real screens, captured from our final build.</figcaption>
       </figure>
     </div>
   </section>
@@ -56,17 +57,14 @@
     <div class="wrap">
       <div class="section__head" data-reveal>
         <span class="label">01</span>
-        <h2>The game</h2>
+        <h2>How a level is passed</h2>
       </div>
       <div class="body-col" data-reveal><div>
-          <div class="kpis"><div>5<small>students</small></div><div>3<small>agile iterations</small></div>
-            <div>6<small>packages</small></div><div>25<small>Java classes</small></div></div>
-          <ol class="journey" style="margin-top:34px">
-            <li><b>Menu</b><span>new game, load, settings</span></li>
-            <li><b>Story</b><span>dialogues with choices</span></li>
-            <li><b>Explore</b><span>move on the tile map</span></li>
-            <li class="mine"><b>Challenge</b><span>a trigger tile opens a code puzzle</span></li>
-            <li><b>Progress</b><span>next map, save, resume</span></li>
+          <ol class="shot-steps">
+            <li><img src="assets/img/echoes/map.jpg" alt="" loading="lazy"><b>Explore</b><span>a special tile triggers the challenge</span></li>
+            <li><img src="assets/img/echoes/lesson.jpg" alt="" loading="lazy"><b>Learn</b><span>a short lesson and an example</span></li>
+            <li><img src="assets/img/echoes/hint.jpg" alt="" loading="lazy"><b>Code</b><span>complete the blanks, ask for a hint</span></li>
+            <li><img src="assets/img/echoes/success.jpg" alt="" loading="lazy"><b>Unlock</b><span>validated: the barrier on the map opens</span></li>
           </ol></div></div>
     </div>
   </section>
@@ -74,10 +72,19 @@
     <div class="wrap">
       <div class="section__head" data-reveal>
         <span class="label">02</span>
+        <h2>Eight challenges, one learning path</h2>
+      </div>
+      <div class="body-col" data-reveal><div><ul class="challenges"><li><span class="label">Map 1 · beginner</span><b>Introduce yourself</b><span>Variables: <code>int</code></span></li><li><span class="label">Map 1 · beginner</span><b>Thirsty</b><span><code>boolean</code></span></li><li><span class="label">Map 2 · intermediate</span><b>The pile of crates</b><span>Stack, LIFO, <code>peek()</code></span></li><li><span class="label">Map 2 · intermediate</span><b>The garbage collector</b><span><code>null</code> and memory</span></li><li><span class="label">Map 2 · intermediate</span><b>Clear the way</b><span><code>ArrayList</code>, <code>remove</code></span></li><li><span class="label">Map 3 · advanced</span><b>The army of shadows</b><span>Abstract classes</span></li><li><span class="label">Map 3 · advanced</span><b>The magic filter</b><span>Streams: <code>filter</code>, <code>sorted</code></span></li><li><span class="label">Map 3 · advanced</span><b>The final boss</b><span>Generic classes</span></li></ul><div class="kpis"><div>3<small>maps</small></div><div>8<small>code challenges</small></div><div>5<small>students</small></div><div>3<small>agile iterations</small></div></div></div></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <span class="label">03</span>
         <h2>Architecture</h2>
       </div>
       <div class="body-col" data-reveal><div><figure class="dg" id="fig-echoes-arch" data-title="Packages">
-        <script type="application/json">{"w": 1050, "h": 430, "minw": 860, "nodes": [{"id": "main", "x": 400, "y": 20, "t": "FenetrePrincipale", "s": "CardLayout \u00b7 orchestrator", "g": "core", "mine": false, "note": "knows every screen and switches between them; launches intro, challenges, saves.", "o": 0, "w": 250}, {"id": "ui", "x": 20, "y": 170, "t": "interfaceGraphique", "s": "Menu \u00b7 Narration \u00b7 Map \u00b7 EdiCode", "g": "ui", "mine": false, "note": "the Swing screens.", "o": 1, "w": 230}, {"id": "narr", "x": 20, "y": 310, "t": "Narration", "s": "DialogueNode \u00b7 choices", "g": "ui", "mine": false, "note": "a dialogue tree, so one screen plays any scene.", "o": 2, "w": 230}, {"id": "map", "x": 285, "y": 170, "t": "map", "s": "Level \u00b7 Couche \u00b7 Tile", "g": "game", "mine": false, "note": "levels exported from Tiled as JSON.", "o": 1, "w": 230}, {"id": "player", "x": 285, "y": 310, "t": "player", "s": "Player \u00b7 Controller", "g": "game", "mine": false, "note": "keyboard input turned into moves, checked against the level.", "o": 2, "w": 230}, {"id": "defi", "x": 550, "y": 170, "t": "defi", "s": "Defi \u00b7 Gestionnaire", "g": "game", "mine": false, "note": "challenges are data: adding one does not touch the rest.", "o": 1, "w": 230}, {"id": "valid", "x": 550, "y": 310, "t": "Validation", "s": "normalised compare \u00b7 hint", "g": "game", "mine": false, "note": "the answer is normalised before comparison; a hint is available.", "o": 2, "w": 230}, {"id": "save", "x": 815, "y": 170, "t": "sauvegarde", "s": "GameSave \u00b7 SaveManager", "g": "data", "mine": false, "note": "serialised saves: write, read, list, resume.", "o": 1, "w": 215}], "edges": [{"f": "main", "t": "ui", "k": "use"}, {"f": "main", "t": "map", "k": "use"}, {"f": "main", "t": "defi", "k": "use"}, {"f": "main", "t": "save", "k": "use"}, {"f": "ui", "t": "narr", "k": "flow"}, {"f": "map", "t": "player", "k": "flow"}, {"f": "defi", "t": "valid", "k": "flow"}]}</script>
+        <script type="application/json">{"w": 1050, "h": 430, "minw": 860, "nodes": [{"id": "main", "x": 400, "y": 20, "t": "FenetrePrincipale", "s": "CardLayout \u00b7 orchestrator", "g": "core", "mine": false, "note": "knows every screen and switches between them; launches the story, challenges and saves.", "o": 0, "w": 250}, {"id": "ui", "x": 20, "y": 170, "t": "interfaceGraphique", "s": "Menu \u00b7 Narration \u00b7 Map \u00b7 EdiCode", "g": "ui", "mine": false, "note": "the Swing screens.", "o": 1, "w": 230}, {"id": "narr", "x": 20, "y": 310, "t": "Narration", "s": "DialogueNode \u00b7 choices", "g": "ui", "mine": false, "note": "a dialogue tree, so one screen plays any scene.", "o": 2, "w": 230}, {"id": "map", "x": 285, "y": 170, "t": "map", "s": "Level \u00b7 Couche \u00b7 Tile", "g": "game", "mine": false, "note": "levels exported from Tiled as JSON.", "o": 1, "w": 230}, {"id": "player", "x": 285, "y": 310, "t": "player", "s": "Player \u00b7 Controller", "g": "game", "mine": false, "note": "keyboard input turned into moves, checked against the level.", "o": 2, "w": 230}, {"id": "defi", "x": 550, "y": 170, "t": "defi", "s": "Defi \u00b7 Gestionnaire", "g": "game", "mine": false, "note": "each challenge is data: lesson, example, code with blanks, answer, hint.", "o": 1, "w": 230}, {"id": "valid", "x": 550, "y": 310, "t": "Validation", "s": "normalised compare \u00b7 hint", "g": "game", "mine": false, "note": "the answer is normalised before comparison; a hint is available.", "o": 2, "w": 230}, {"id": "save", "x": 815, "y": 170, "t": "sauvegarde", "s": "GameSave \u00b7 SaveManager", "g": "data", "mine": false, "note": "serialised saves: progress and solved challenges.", "o": 1, "w": 215}], "edges": [{"f": "main", "t": "ui", "k": "use"}, {"f": "main", "t": "map", "k": "use"}, {"f": "main", "t": "defi", "k": "use"}, {"f": "main", "t": "save", "k": "use"}, {"f": "ui", "t": "narr", "k": "flow"}, {"f": "map", "t": "player", "k": "flow"}, {"f": "defi", "t": "valid", "k": "flow"}]}</script>
         <div class="dg__plate"><div class="dg__scroll"></div></div>
         <div class="dg__bar"><div class="dg__filters"><button type="button" data-show="ui" aria-pressed="false" data-note="Swing screens and narration.">Interface</button><button type="button" data-show="game" aria-pressed="false" data-note="Map, player and challenges.">Game logic</button><button type="button" data-show="data" aria-pressed="false" data-note="Persistence.">Saves</button><button type="button" class="dg__replay" data-replay>▶ Trace</button></div>
           <ul class="dg__legend"><li><i class="use"></i>Coordinates</li><li><i></i>Contains</li></ul></div>
@@ -89,11 +96,11 @@
   <section class="section">
     <div class="wrap">
       <div class="section__head" data-reveal>
-        <span class="label">03</span>
+        <span class="label">04</span>
         <h2>From a key press to a challenge</h2>
       </div>
       <div class="body-col" data-reveal><div><figure class="dg" id="fig-echoes-flow" data-title="Scenario">
-        <script type="application/json">{"w": 1050, "h": 200, "minw": 860, "nodes": [{"id": "k", "x": 20, "y": 30, "t": "Key press", "s": "", "g": "", "mine": false, "note": "the player presses an arrow key.", "o": 0, "w": 150}, {"id": "c", "x": 196, "y": 30, "t": "PlayerController", "s": "next position", "g": "", "mine": false, "note": "computes where the hero would go.", "o": 1, "w": 150}, {"id": "l", "x": 372, "y": 30, "t": "Level", "s": "blocked?", "g": "", "mine": false, "note": "checks the tile against the collision layer.", "o": 2, "w": 150}, {"id": "m", "x": 548, "y": 30, "t": "MapPanel", "s": "redraw \u00b7 trigger?", "g": "", "mine": false, "note": "moves the hero, redraws, checks for a trigger tile.", "o": 3, "w": 150}, {"id": "f", "x": 724, "y": 30, "t": "lancerDefi()", "s": "FenetrePrincipale", "g": "", "mine": false, "note": "switches to the challenge screen.", "o": 4, "w": 150}, {"id": "e", "x": 900, "y": 30, "t": "EdiCodePanel", "s": "answer \u00b7 feedback", "g": "", "mine": false, "note": "success sends the player back to the map.", "o": 5, "w": 130}, {"id": "back", "x": 548, "y": 130, "t": "Back to the map", "s": "progress unlocked", "g": "", "mine": false, "note": "the next area opens.", "o": 6, "w": 150}], "edges": [{"f": "k", "t": "c", "k": "flow"}, {"f": "c", "t": "l", "k": "flow"}, {"f": "l", "t": "m", "k": "flow"}, {"f": "m", "t": "f", "k": "flow"}, {"f": "f", "t": "e", "k": "flow"}, {"f": "e", "t": "back", "k": "flow", "via": [[965, 92], [965, 161], [698, 161]]}], "loop": [0, 1, 2, 3, 4, 5], "loopEvery": 4200}</script>
+        <script type="application/json">{"w": 1050, "h": 200, "minw": 860, "nodes": [{"id": "k", "x": 20, "y": 30, "t": "Key press", "s": "", "g": "", "mine": false, "note": "the player presses an arrow key.", "o": 0, "w": 150}, {"id": "c", "x": 196, "y": 30, "t": "PlayerController", "s": "next position", "g": "", "mine": false, "note": "computes where the hero would go.", "o": 1, "w": 150}, {"id": "l", "x": 372, "y": 30, "t": "Level", "s": "blocked?", "g": "", "mine": false, "note": "checks the tile against the collision layer.", "o": 2, "w": 150}, {"id": "m", "x": 548, "y": 30, "t": "MapPanel", "s": "redraw \u00b7 trigger?", "g": "", "mine": false, "note": "moves the hero, redraws, checks for a trigger tile.", "o": 3, "w": 150}, {"id": "f", "x": 724, "y": 30, "t": "lancerDefi()", "s": "FenetrePrincipale", "g": "", "mine": false, "note": "switches to the challenge screen.", "o": 4, "w": 150}, {"id": "e", "x": 900, "y": 30, "t": "EdiCodePanel", "s": "lesson \u00b7 code \u00b7 hint", "g": "", "mine": false, "note": "success sends the player back to the map.", "o": 5, "w": 130}, {"id": "back", "x": 548, "y": 130, "t": "Back to the map", "s": "path unlocked", "g": "", "mine": false, "note": "the next area opens; after the last challenge, the final cutscene.", "o": 6, "w": 150}], "edges": [{"f": "k", "t": "c", "k": "flow"}, {"f": "c", "t": "l", "k": "flow"}, {"f": "l", "t": "m", "k": "flow"}, {"f": "m", "t": "f", "k": "flow"}, {"f": "f", "t": "e", "k": "flow"}, {"f": "e", "t": "back", "k": "flow", "via": [[965, 92], [965, 161], [698, 161]]}], "loop": [0, 1, 2, 3, 4, 5], "loopEvery": 4200}</script>
         <div class="dg__plate"><div class="dg__scroll"></div></div>
         <div class="dg__bar"><div class="dg__filters"><button type="button" class="dg__replay" data-replay>▶ Press a key</button></div>
           <ul class="dg__legend"><li><i></i>Data flow</li></ul></div>
@@ -105,19 +112,19 @@
   <section class="section">
     <div class="wrap">
       <div class="section__head" data-reveal>
-        <span class="label">04</span>
+        <span class="label">05</span>
         <h2>Design choices</h2>
       </div>
-      <dl class="specs"><div class="spec" data-reveal><dt>Java Swing + CardLayout</dt><dd>One window, several screens swapped by name: menu, story, map, challenge, settings.</dd></div><div class="spec" data-reveal><dt>Maps from Tiled</dt><dd>Levels are designed in a map editor and loaded from JSON, so level design needs no code.</dd></div><div class="spec" data-reveal><dt>Narration as data</dt><dd>Scenes are dialogue trees with choices, so the same screen plays every scene.</dd></div><div class="spec" data-reveal><dt>Challenges as a sub-system</dt><dd>A challenge is data (statement, expected answer, hint); new ones need no change elsewhere.</dd></div></dl>
+      <dl class="specs"><div class="spec" data-reveal><dt>Java Swing + CardLayout</dt><dd>One window, several screens swapped by name: menu, story, map, challenge, settings.</dd></div><div class="spec" data-reveal><dt>Maps from Tiled</dt><dd>Levels are designed in a map editor and loaded from JSON, so level design needs no code.</dd></div><div class="spec" data-reveal><dt>Narration as data</dt><dd>Scenes are dialogue trees with choices, so the same screen plays every scene.</dd></div><div class="spec" data-reveal><dt>Challenges as data</dt><dd>A challenge is a lesson, an example, code with blanks, the answer and a hint: adding one changes nothing else.</dd></div></dl>
     </div>
   </section>
   <section class="section">
     <div class="wrap">
       <div class="section__head" data-reveal>
-        <span class="label">05</span>
+        <span class="label">06</span>
         <h2>Problems worth explaining</h2>
       </div>
-      <div class="body-col"><div class="problems"><div class="problem" data-reveal><h4>A game made only of code is not fun</h4><p>The first idea was a game played almost entirely by writing code. We refocused it: a real game to explore, where code is the central progression mechanic.</p></div><div class="problem" data-reveal><h4>Scope</h4><p>With three iterations, we prioritised a playable vertical slice (story, one map, a challenge, saves) over a full campaign.</p></div></div></div>
+      <div class="body-col"><div class="problems"><div class="problem" data-reveal><h4>A game made only of code is not fun</h4><p>The first idea was a game played almost entirely by writing code. We refocused it: a real game to explore, where code is the key that opens each level.</p></div><div class="problem" data-reveal><h4>Scope</h4><p>With three iterations, we prioritised a playable path (story, three maps, eight challenges, saves) over a full campaign.</p></div></div></div>
     </div>
   </section>
   <div class="wrap"><nav class="next-row" aria-label="Continue"><a href="project-qlbm.html">Quantum Lattice Boltzmann <span>→</span></a><a href="project-grocery.html">AI Meal & Grocery Planner <span>→</span></a></nav></div>
